@@ -108,6 +108,8 @@ GitHub's immutable OIDC subject, so the role trusts `repo:putgd@368084315/put.gd
 and the same repository's `ref:refs/heads/main` (see `infra/iam.tf`). `github_owner_ids` in `infra/variables.tf`
 lists the owners the role accepts.
 
+Each deploy takes `packaging/install.sh` from `putgd/put.gd-desktop`'s `nightly` branch, checks its syntax, and publishes it at <https://app.put.gd/install>. The script picks a download channel independently, using stable by default when available.
+
 The AWS side is described in `infra/` (Terraform, state in the `putgd-site-terraform-state` bucket):
 `terraform -chdir=infra plan` should be clean; `apply` after changing anything there.
 
@@ -120,7 +122,7 @@ Repository variables: `AWS_DEPLOY_ROLE_ARN`, `SITE_BUCKET`, `CLOUDFRONT_DISTRIBU
 | --- | --- |
 | `https://app.put.gd/dl/stable/ubuntu24.04` | current stable DEB for Ubuntu 24.04 and Mint 22 |
 | `https://app.put.gd/dl/stable/ubuntu26.04` | current stable DEB for Ubuntu 26.04 |
-| `https://app.put.gd/dl/stable/debian13` | current stable DEB for Debian 13 |
+| `https://app.put.gd/dl/stable/debian13` | current stable DEB for Debian 13 and Hannah Montana Linux v26 |
 | `https://app.put.gd/dl/stable/fedora44` | current stable RPM for Fedora 44 |
 | `https://app.put.gd/dl/stable/fedora45` | current stable RPM for Fedora 45 (from 26.1124) |
 | `https://app.put.gd/dl/stable/archlinux` | current stable Arch package (from 26.1124) |

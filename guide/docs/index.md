@@ -13,6 +13,8 @@ By the end of this page, put.gd is installed and running in your tray.
 
 This works on x86_64 Linux.
 
+The Hannah Montana Linux v26 live ISO comes without `curl`. Install `curl` before running the command, or [download the Debian 13 package or AppImage](#or-download-it-yourself).
+
 1. Open a terminal.
 2. Run the installer, and enter your password if asked:
 
@@ -20,7 +22,7 @@ This works on x86_64 Linux.
     curl -fsSL https://app.put.gd/install | sh
     ```
 
-It picks the right package for Ubuntu 24.04 or 26.04, Linux Mint 22, Debian 13, Fedora 44 or 45, and Arch-based systems such as EndeavourOS, CachyOS and Omarchy. Anywhere else, it installs the AppImage.
+It picks the right package for Ubuntu 24.04 or 26.04, Linux Mint 22, Debian 13, Fedora 44 or 45, and Arch-based systems such as EndeavourOS, CachyOS and Omarchy. On Hannah Montana Linux v26 it picks the Debian 13 package. Anywhere else, it installs the AppImage.
 
 ??? note "What the installer does"
     - It checks the download against the release's checksums before it installs anything.
@@ -63,9 +65,9 @@ If you'd rather not run the installer, each package comes as a stable release an
             sudo apt install ./putgd-*.deb
             ```
 
-    === "Debian"
+    === "Debian and Hannah Montana Linux"
 
-        1. Download the package for Debian 13: [stable](https://app.put.gd/dl/stable/debian13) or [nightly](https://app.put.gd/dl/nightly/debian13).
+        1. For Debian 13 or Hannah Montana Linux v26, download the Debian 13 package. Choose [stable](https://app.put.gd/dl/stable/debian13) or [nightly](https://app.put.gd/dl/nightly/debian13).
         2. Open a terminal in your download folder.
         3. Install the package:
 
