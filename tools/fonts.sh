@@ -4,7 +4,7 @@
 #   tools/fonts.sh v26.1029.2229-nightly
 set -euo pipefail
 tag=${1:?usage: tools/fonts.sh <app release tag>}
-repo=${PUTGD_REPO:-/home/patrick/work/put.gd}
+repo=${PUTGD_REPO:-$HOME/work/put.gd}
 out=$(cd "$(dirname "$0")/.." && pwd)/public/_site/fonts
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 mkdir -p "$out"
