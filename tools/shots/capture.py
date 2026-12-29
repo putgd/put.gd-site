@@ -545,7 +545,10 @@ def main():
         raise SystemExit(str(error))
     if args.host not in hosts:
         raise SystemExit(f'--host must be one of {sorted(hosts)} (tools/shots/hosts.json)')
-    cfg = hosts[args.host]
+    try:
+        cfg = dict(hosts[args.host], **config.host_login(os.environ))
+    except config.ConfigError as error:
+        raise SystemExit(str(error))
     sys.path.insert(0, str(args.putgd_repo / 'tools' / 'lab'))
     import rfb as rfb_module
     rfb_module.KEYSYMS.update(home=0xff50, end=0xff57)

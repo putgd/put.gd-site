@@ -139,6 +139,12 @@ class Config(unittest.TestCase):
         self.assertEqual(config.validate_shots(self.shots, self.media_ids), [])
         self.assertEqual(config.validate_hosts(self.hosts), [])
 
+    def test_the_capture_host_login_comes_from_the_environment(self):
+        settings = {'SHOTS_HOST_ADDRESS': '192.0.2.70', 'SHOTS_HOST_USER': 'someone', 'SHOTS_SSH_KEY': '/keys/id'}
+        self.assertEqual(config.host_login(settings), {'address': '192.0.2.70', 'user': 'someone', 'identity': '/keys/id'})
+        with self.assertRaisesRegex(config.ConfigError, 'set SHOTS_HOST_USER, SHOTS_SSH_KEY for'):
+            config.host_login({'SHOTS_HOST_ADDRESS': '192.0.2.70'})
+
     def errors_after(self, change):
         cfg = copy.deepcopy(self.shots)
         change(cfg)

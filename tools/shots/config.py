@@ -1,4 +1,6 @@
-"""Load and validate shots.json, media.json and hosts.json (pure; no I/O beyond reading them)."""
+"""Load and validate shots.json, media.json and hosts.json (pure; no I/O beyond reading them).
+
+A host's address, account and SSH key are not in hosts.json: host_login() takes them from the environment."""
 import json
 import re
 from pathlib import Path
@@ -309,8 +311,8 @@ def validate_media(media):
 def validate_hosts(hosts):
     errors = []
     for name, host in hosts.items():
-        required = {'address', 'user', 'vncPort', 'lockName', 'desktop', 'package', 'viewer', 'player', 'knownHosts',
-                    'identity', 'physical', 'wallpaper'}
+        required = {'vncPort', 'lockName', 'desktop', 'package', 'viewer', 'player', 'knownHosts',
+                    'physical', 'wallpaper'}
         missing = required - set(host)
         if missing:
             errors.append(f'{name}: missing {sorted(missing)}')
@@ -321,6 +323,15 @@ def validate_hosts(hosts):
         if host.get('desktop') != 'gnome':
             errors.append(f'{name}: only GNOME hosts are implemented (the story uses the put.gd Shell extension)')
     return errors
+
+
+def host_login(environment):
+    """The capture host's address, user and identity; says which variables are missing."""
+    names = {'address': 'SHOTS_HOST_ADDRESS', 'user': 'SHOTS_HOST_USER', 'identity': 'SHOTS_SSH_KEY'}
+    missing = [name for name in names.values() if not environment.get(name)]
+    if missing:
+        raise ConfigError('set ' + ', '.join(missing) + ' for the capture host first (tools/shots/README.md)')
+    return {key: environment[name] for key, name in names.items()}
 
 
 def load_all(shots_path=HERE / 'shots.json', media_path=HERE / 'media.json', hosts_path=HERE / 'hosts.json'):

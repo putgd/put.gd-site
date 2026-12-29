@@ -1,6 +1,7 @@
 .DS_Store
 *.swp
 node_modules/
+__pycache__/
 public/_site/releases.json
 public/update/
 public/install

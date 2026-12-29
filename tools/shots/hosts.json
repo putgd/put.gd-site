@@ -2,9 +2,6 @@
   "f44": {
     "description": "Fedora 44 Workstation, GNOME 50 on Wayland (physical lab desktop)",
     "physical": true,
-    "address": "192.168.68.70",
-    "user": "patrick",
-    "identity": "~/.ssh/awskey_110724",
     "knownHosts": "{PUTGD_REPO}/work/remote-builders/f44/known_hosts",
     "vncPort": 5970,
     "vncService": "putgd-fedora-vnc.service",

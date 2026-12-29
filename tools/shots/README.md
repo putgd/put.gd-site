@@ -44,6 +44,8 @@ connection.
   read from `$PUTGD_REPO/work/remote-builders/<host>/known_hosts`; `PUTGD_REPO`
   defaults to `~/work/put.gd`, whose `tools/lab/rfb.py` and
   `tools/lab/desktop_lock.py` are also used.
+- The host's address, its account and the SSH key file in `SHOTS_HOST_ADDRESS`,
+  `SHOTS_HOST_USER` and `SHOTS_SSH_KEY`. The script says which one is missing.
 - `gh` logged in (the release package is downloaded and checked against the
   release's `SHA256SUMS`).
 - `~/.config/putgd-site/demo-uploader.json`, mode 0600: the demo.put.gd uploader key.

@@ -17,7 +17,7 @@ import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-DEFAULT_REPO = os.environ.get("PUTGD_REPO", "/home/patrick/work/put.gd")
+DEFAULT_REPO = os.environ.get("PUTGD_REPO", os.path.expanduser("~/work/put.gd"))
 COLOR = re.compile(r'QColor\(\s*(?:"(#[0-9A-Fa-f]{6})"|0x([0-9A-Fa-f]{6})|(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+))\s*\)')
 
 
