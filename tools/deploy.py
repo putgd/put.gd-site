@@ -24,6 +24,13 @@ ROOT_FILES = {'index.html': 'index.html', 'changelog': 'changelog.html',
               'install': 'install', 'userguide': 'userguide/index.html'}
 # Trees published whole; a remote key under one that is no longer built is removed.
 TREES = ('_site/', 'userguide/')
+# tools/nightly_report.py may fail without holding up the site. Then neither the page nor its
+# pictures are built, and the published ones stay as they are.
+REPORT = 'nightly-report'
+
+
+def trees(public):
+    return TREES + ((REPORT + '/',) if (public / f'{REPORT}.html').exists() else ())
 
 
 def aws(*args):
@@ -33,7 +40,9 @@ def aws(*args):
 
 def objects(public):
     files = {key: public / name for key, name in ROOT_FILES.items()}
-    for tree in TREES:
+    if (public / f'{REPORT}.html').exists():
+        files[REPORT] = public / f'{REPORT}.html'
+    for tree in trees(public):
         files.update((path.relative_to(public).as_posix(), path) for path in (public / tree).rglob('*') if path.is_file())
     for path in files.values():
         if not path.is_file() or path.is_symlink():
@@ -60,13 +69,15 @@ def paths_for(keys, distribution):
             paths.add('/_site/*')
         elif key.startswith('userguide/'):
             paths.add('/userguide/*')
+        elif key.startswith(REPORT + '/') and distribution != UPLOADS_DISTRIBUTION:
+            paths.add(f'/{REPORT}/*')
         elif distribution != UPLOADS_DISTRIBUTION:
             paths.add('/' + key)
     return sorted(paths)
 
 
 def headers(key):
-    if key in ('index.html', 'changelog', 'privacy', 'terms', 'versions', '404.html', 'userguide') or key.endswith('.html'):
+    if key in ('index.html', 'changelog', 'privacy', 'terms', 'versions', '404.html', 'userguide', REPORT) or key.endswith('.html'):
         return 'text/html; charset=utf-8', 'public, max-age=300'
     if key == 'install':
         return 'text/plain; charset=utf-8', 'public, max-age=300'
@@ -86,7 +97,7 @@ def upload(public, bucket, manifest, installer_commit, call=aws):
               call('s3api', 'list-objects-v2', '--bucket', bucket).get('Contents', [])}
     digests = {key: hashlib.md5(path.read_bytes(), usedforsecurity=False).digest() for key, path in files.items()}
     changed = sorted(key for key in files if remote.get(key) != digests[key].hex())
-    deleted = sorted(key for key in remote if key.startswith(TREES) and key not in files)
+    deleted = sorted(key for key in remote if key.startswith(trees(public)) and key not in files)
     # Retain completed writes so a later upload/KVS failure still refreshes them.
     completed = {'changed': [], 'deleted': []}
     def save():

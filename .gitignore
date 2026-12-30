@@ -7,6 +7,8 @@ public/update/
 public/install
 .installer-source/
 public/userguide/
+public/nightly-report.html
+public/nightly-report/
 # written by tools/userguide.py from public/index.html
 guide/overrides/partials/site-header.html
 guide/overrides/partials/site-footer.html

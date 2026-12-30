@@ -64,6 +64,30 @@ class Deploy(unittest.TestCase):
             self.assertEqual(deploy.paths_for(['terms', 'terms/index.html'], dist),
                              ['/terms', '/terms/', '/terms/index.html'])
 
+    def test_a_failed_nightly_report_keeps_the_published_page_and_pictures(self):
+        report, folder = self.public / 'nightly-report.html', self.public / 'nightly-report'
+        (folder / 'old').mkdir(parents=True)
+        report.write_text('<html>')
+        (folder / 'old/mint-region.webp').write_bytes(b'webp')
+        self.publish()
+        self.assertIn('/nightly-report/*', self.calls[-2])     # app.put.gd
+        self.assertNotIn('/nightly-report/*', self.calls[-1])  # put.gd doesn't serve it
+        self.assertIn('nightly-report', self.remote)
+        published = dict(self.remote)
+        # The next build fails, perhaps after copying a picture: nothing changes and the site still deploys.
+        report.unlink()
+        (folder / 'old/mint-region.webp').write_bytes(b'half')
+        self.publish()
+        self.assertEqual(self.remote, published)
+        # The build after that has other pictures: the old one goes.
+        report.write_text('<html>new')
+        (folder / 'old/mint-region.webp').unlink()
+        self.publish()
+        self.assertNotIn('nightly-report/old/mint-region.webp', self.remote)
+        self.assertEqual(deploy.headers('nightly-report'), ('text/html; charset=utf-8', 'public, max-age=300'))
+        self.assertEqual(deploy.headers('nightly-report/old/mint-region.webp')[0], 'image/webp')
+        self.assertEqual(deploy.paths_for(['nightly-report', 'nightly-report/old/a.webp'], deploy.UPLOADS_DISTRIBUTION), [])
+
     def test_privacy_and_terms_keys_are_short_lived_html(self):
         self.assertEqual(deploy.ROOT_FILES['privacy'], 'privacy.html')
         self.assertEqual(deploy.ROOT_FILES['privacy/index.html'], 'privacy.html')
