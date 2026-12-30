@@ -70,7 +70,8 @@ class Deploy(unittest.TestCase):
         report.write_text('<html>')
         (folder / 'old/mint-region.webp').write_bytes(b'webp')
         self.publish()
-        self.assertIn('/nightly-report/*', self.calls[-1])
+        self.assertIn('/nightly-report/*', self.calls[-2])     # app.put.gd
+        self.assertNotIn('/nightly-report/*', self.calls[-1])  # put.gd doesn't serve it
         self.assertIn('nightly-report', self.remote)
         published = dict(self.remote)
         # The next build fails, perhaps after copying a picture: nothing changes and the site still deploys.
