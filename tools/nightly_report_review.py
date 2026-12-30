@@ -36,6 +36,7 @@ def scenes():
     both = [fixtures.NEWER, fixtures.TESTED]
     return {"passed": (fixtures.page(good), "2026-12-29T15:10:00Z", []),
             "waiting": (fixtures.page(good, releases=both, built="2026-12-30T04:00:00Z"), "2026-12-30T04:30:00Z", ["waiting"]),
+            "destination-problem": (fixtures.page(good, destination_day="2026-12-30", built="2026-12-30T13:21:00Z"), "2026-12-30T14:10:00Z", []),
             "late": (fixtures.page(good, releases=both, built="2026-12-30T14:36:00Z"), "2026-12-30T15:10:00Z", ["late"]),
             "out-of-date": (fixtures.page(good, releases=both, built="2026-12-30T12:17:00Z"), "2026-12-30T15:10:00Z", ["stale"]),
             "hostile-and-unknown": (fixtures.page(bad, good), "2026-12-29T15:10:00Z", []),
@@ -103,6 +104,7 @@ def main():
         view.keyboard.press("Enter")
         season_review.expect(results, "keyboard: grid can be reached", "report-scroll" in reached, reached)
         season_review.expect(results, "keyboard: an earlier nightly opens", view.locator("details[open]").count() == 1)
+        view.screenshot(path=out / "earlier-nightly-open-phone.png")
 
         # Without JavaScript the finished page still names the result, its time and the waiting nightly.
         context = browser.new_context(java_script_enabled=False)

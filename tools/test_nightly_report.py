@@ -77,7 +77,7 @@ class Verdicts(unittest.TestCase):
         before = parse("26.1227.11876", ran="2026-12-28T12:30:10Z", marks={(DESKTOPS[0], "Tray menu"): "🔴"})
         good = parse("26.1226.11860", ran="2026-12-27T12:30:05Z")
         out = page(parse(marks=tray, notes=[f"{d} · Tray menu · 🔴 → 🔴" for d in DESKTOPS]), before, good)
-        self.assertIn("Failed 2 of 9 checks failed.", card(out))
+        self.assertIn("Failed 2 of 9 checks failed. Failing: Tray menu.", card(out))
         words = text(out)
         self.assertIn("Tray menu on both desktops.", words)
         self.assertIn("Failing since 26.1227.11876 for Linux Mint.", words)

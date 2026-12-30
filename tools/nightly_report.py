@@ -42,7 +42,7 @@ WORDS = {"passed": "Passed", "retried": "Passed on the second try", "failed": "F
          "unverified": "Not verified", "unsupported": "Unsupported", "unknown": "Unknown result"}
 SHORT = {"retried": "2nd try", "failed": "Failed", "unverified": "Not verified",
          "unsupported": "Unsupported", "unknown": "Unknown"}
-LEGEND = {"passed": "It worked.", "retried": "It failed once, then worked on a fresh desktop.", "failed": "It didn't work.",
+LEGEND = {"passed": "It worked.", "retried": "It failed or couldn't finish, then worked on a fresh desktop.", "failed": "It didn't work.",
           "unverified": "The test couldn't run or finish, so nobody knows.", "unsupported": "This desktop can't do it.",
           "unknown": "The record has a result this page doesn't know."}
 
@@ -416,9 +416,11 @@ def card(run, gone, destination_day=None):
                 f'<p class="report-verdict">{icon("unknown")} {VERDICTS["unknown"]}</p>'
                 f'<p>The record for put.gd {esc(run.version)} nightly isn\'t in a form this page understands. '
                 f'{record_link(run, "Read the record")}.</p></div>')
+    failing = dict.fromkeys(GROUPS.get(r.check, r.check) for r in run.having("failed"))
+    failing = f" Failing: {listed(failing)}." if 0 < len(failing) < 4 else ""
     return (f'<div class="report-card report-{verdict}"><p class="label">Last tested nightly</p>'
             f'<p class="report-verdict">{icon("unverified" if verdict == "attention" else verdict)} {VERDICTS[verdict]}</p>'
-            f'<p class="report-score">{esc(score(run, gone))}.</p>'
+            f'<p class="report-score">{esc(score(run, gone))}.{esc(failing)}</p>'
             f'<p class="report-facts">put.gd {esc(run.version)} nightly · tested {moment(run.ran)}<span data-ago="{esc(run.ran)}"></span></p></div>')
 
 
