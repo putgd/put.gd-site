@@ -383,8 +383,10 @@ def problems(run, statuses, older=()):
 def second_tries(run):
     out = []
     for desktop in dict.fromkeys(r.where for r in run.having("retried")):
-        checks = [GROUPS.get(r.check, r.check) for r in run.having("retried") if r.where == desktop]
-        what = f"all {len(checks)} checks" if len(checks) == len(run.checks) > 1 else ", ".join(checks)
+        checks = [r.check for r in run.having("retried") if r.where == desktop]
+        if len(run.checks) > 1 and set(run.checks) <= set(checks):  # The whole column of the table, and maybe a long recording.
+            checks = [f"all {len(run.checks)} checks in the table below", *(c for c in checks if c not in run.checks)]
+        what = ", ".join(GROUPS.get(c, c) for c in checks)
         out.append(f"<li><strong>{esc(desktop_name(desktop))}</strong>: {esc(what)}</li>")
     return out
 

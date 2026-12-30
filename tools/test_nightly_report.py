@@ -104,6 +104,11 @@ class Verdicts(unittest.TestCase):
         self.assertEqual(run_long.find("aurora (appimage)", report.MONITOR).status, "retried")
         self.assertRegex(text(page(run)), r"Needed a second try .*? Linux Mint : Recording → upload")
 
+    def test_a_long_recording_does_not_count_as_one_of_the_table_checks(self):
+        tries = [f"aurora (appimage) · {name} · ⚪ → 🟢" for name in [*CHECKS, "Two-minute recording"]]
+        self.assertIn("Aurora : Recording → upload, Tray menu, Long recording ", text(page(parse(notes=tries[1:]))))
+        self.assertIn("Aurora : all 3 checks in the table below, Long recording ", text(page(parse(notes=tries))))
+
     def test_a_destination_problem_after_the_run_takes_the_pass_away(self):
         out = page(parse(), destination_day="2026-12-30")
         self.assertIn("Needs attention", card(out))
