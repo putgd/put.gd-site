@@ -27,6 +27,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 REPO = "putgd/put.gd-evidence"
 API = f"https://api.github.com/repos/{REPO}"
 KEEP = 30                 # Nightlies on the page, the newest one included.
+RECENT = 3                # A result that one of this many nightlies before had is missed. Then it counts as retired.
 MAX_RECORD = 64 * 1024
 MAX_PICTURE = 256 * 1024
 
@@ -52,6 +53,7 @@ NAMES = {"ubuntu": "Ubuntu", "kubuntu": "Kubuntu", "mint": "Linux Mint", "gnome4
 PACKAGES = {"ubuntu24.04": "Ubuntu 24.04 package", "ubuntu26.04": "Ubuntu 26.04 package", "fedora44": "Fedora 44 package",
             "fedora45": "Fedora 45 package", "archlinux": "Arch package", "appimage": "AppImage"}
 MONITOR = "Two-minute monitor recording under load"
+MONITOR_NOTE = "Two-minute recording"  # What the lab calls it in a note about a second try.
 DESTINATIONS = "Live destination tests on Mint"
 GROUPS = {MONITOR: "Long recording", DESTINATIONS: "Upload destinations"}
 ABOUT = {
@@ -97,6 +99,7 @@ class Run:
     grid: dict = dataclasses.field(default_factory=dict)      # (desktop, check) -> Result
     groups: dict = dataclasses.field(default_factory=dict)    # heading -> [Result]
     pictures: list = dataclasses.field(default_factory=list)  # (caption, file name)
+    strays: list = dataclasses.field(default_factory=list)    # Notes this page doesn't understand.
     readable: bool = True
 
     def results(self):
@@ -113,7 +116,7 @@ class Run:
             return "unknown"
         if self.having("failed"):
             return "failed"
-        return "unverified" if self.having("unverified", "unknown") or not self.having("passed", "retried") else "passed"
+        return "unverified" if self.strays or self.having("unverified", "unknown") or not self.having("passed", "retried") else "passed"
 
 
 def number(version):
@@ -194,21 +197,23 @@ def remark(run, text):
     where, _, rest = text.partition(" · ")
     check, _, marks = rest.rpartition(" · ")
     first, arrow, final = marks.partition(" → ")
-    if check and arrow and first in MARKS and final in MARKS:
-        result = run.find(where, check) or next((r for r in run.groups.get(MONITOR, []) if r.where == where), None)
-        if result is None:
-            return
-        if MARKS[final] != result.status:
+    result = run.find(where, MONITOR if check == MONITOR_NOTE else check)
+    if check and arrow and result:
+        if first not in MARKS or MARKS.get(final) != result.status:
             result.status = "unknown"
         elif result.status == "passed":
             result.status = "retried"
         else:
             result.note = "It was tried twice."
         return
-    for results in run.groups.values():
-        for result in results:
-            if result.where == where:
-                result.note = rest
+    explained = [r for r in run.groups.get(DESTINATIONS, []) if r.where == where and rest]
+    for result in explained:
+        result.note = rest
+        # The lab only explains results that need attention.
+        if result.status == "passed":
+            result.status = "unknown"
+    if not explained:
+        run.strays.append(text)
 
 
 def fetch(url, accept="application/vnd.github+json"):
@@ -323,12 +328,12 @@ def record_link(run, text):
     return f'<a href="https://github.com/{REPO}/blob/main/records/{esc(run.folder)}/README.md">{text}</a>'
 
 
-def missing(run, before):
-    """What the nightly before was tested on and this record doesn't mention, so a cut-off record can't pass."""
-    if not before:
+def missing(run, older):
+    """What recent nightlies have a result for and this record doesn't mention, so a cut-off record can't pass."""
+    if not run.readable:
         return []
-    here = {(r.where, r.check) for r in run.results()}
-    return [r for r in before.results() if (r.where, r.check) not in here]
+    recent = {(r.where, r.check): r for past in [p for p in older if p.readable][:RECENT] for r in past.results()}
+    return [r for key, r in recent.items() if not run.find(*key)]
 
 
 def since(run, older, result):
@@ -336,10 +341,10 @@ def since(run, older, result):
     first = run.version
     for past in older:
         then = past.find(result.where, result.check)
-        if then is None or then.status in ("unverified", "unknown"):
-            return first, False
-        if then.status != "failed":
+        if then is not None and then.status in ("passed", "retried"):
             return first, True
+        if then is None or then.status != "failed":
+            return first, False
         first = past.version
     return first, False
 
@@ -390,12 +395,15 @@ def score(run, gone=()):
     if not_known := len(run.having("unverified", "unknown")) + len(gone):
         have = "has" if not_known == 1 else "have"
         parts.append(f"{not_known} {have} no clear result" if parts else f"{not_known} of {total} checks {have} no clear result")
+    if run.strays:
+        parts.append(f"the record has {plural(len(run.strays), 'note')} this page doesn't understand")
     if not parts:
         parts.append(f"All {len(run.having('passed', 'retried'))} checks that could run passed" if run.having("unsupported")
                      else f"All {total} checks passed")
     if unsupported := len(run.having("unsupported")):
         parts.append(f"{unsupported} not supported")
-    return ", ".join(parts)
+    text = ", ".join(parts)
+    return text[0].upper() + text[1:]
 
 
 VERDICTS = {"passed": "Passed", "failed": "Failed", "unverified": "Not fully checked", "unknown": "Results can't be read",
@@ -463,11 +471,11 @@ def section(title, items, note=""):
 def latest(run, older, sizes):
     if not run.readable:
         return ""
-    before = next((r for r in older if r.readable), None)
-    gone = [f"<li><strong>{esc(GROUPS.get(r.check, r.check))}</strong>: {esc(place(r))}</li>" for r in missing(run, before)]
+    gone = [f"<li><strong>{esc(GROUPS.get(r.check, r.check))}</strong>: {esc(place(r))}</li>" for r in missing(run, older)]
     parts = [section("What failed", problems(run, ("failed",), older)),
              section("What has no clear result", problems(run, ("unverified", "unknown"))),
-             section("Missing from the record", gone, "The nightly tested before has results for these. This one doesn't."),
+             section("Missing from the record", gone, "Recent nightlies have results for these. This one doesn't."),
+             section("Notes this page doesn't understand", [f"<li>{esc(note)}</li>" for note in run.strays]),
              section("Needed a second try", second_tries(run),
                      "These failed or couldn't finish at first, then passed on a fresh desktop."),
              f'<section><h2 id="grid-heading">Every check on every desktop</h2>{legend(run)}{grid(run)}</section>',
@@ -492,7 +500,7 @@ def earlier(runs):
     rows = []
     for i, run in enumerate(runs[1:], 1):
         older = runs[i + 1:]
-        gone = missing(run, next((r for r in older if r.readable), None)) if run.readable else []
+        gone = missing(run, older)
         verdict = verdict_of(run, gone)
         when = moment(run.ran, "day") if run.ran else ""
         body = ""
@@ -511,8 +519,10 @@ def notices(run, waiting, destination_day, built):
     """All of them are in the page; nightly-report.js shows the one that fits the visitor's clock."""
     out = []
     if destination_day:
+        # A calendar day, not a moment: it must stay the same in every time zone.
+        day = dt.date.fromisoformat(destination_day)
         out.append(f'<p class="report-notice report-alert">{icon("failed")}<span><strong>Upload destinations needed attention on '
-                   f'{moment(destination_day + "T12:00:00Z", "day")}</strong>, after this nightly was tested. '
+                   f'{day:%B} {day.day}, {day.year}</strong>, after this nightly was tested. '
                    f'<a href="https://github.com/{REPO}/blob/main/records/{destination_day}-destination-checks/README.md">Read what happened</a>.</span></p>')
     if waiting:
         newest = f"put.gd {esc(waiting[-1][1])} nightly"
@@ -531,7 +541,7 @@ def page(template, runs, releases, destination_day, sizes, built):
     waiting = untested(releases, run.version if run else None)
     facts = {"built": built, "ran": run.ran if run else "", "waiting": waiting[0][0] if waiting else ""}
     if run:
-        gone = missing(run, next((r for r in runs[1:] if r.readable), None)) if run.readable else []
+        gone = missing(run, runs[1:])
         body = (notices(run, waiting, destination_day, built) + card(run, gone, destination_day)
                 + latest(run, runs[1:], sizes) + earlier(runs))
     else:

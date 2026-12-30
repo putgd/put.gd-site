@@ -110,8 +110,8 @@ deploy time from the newest 30 `records/DATE-nightly-VERSION/README.md` in
 
 - Checks, desktops and destinations come from the record, so new ones appear by themselves. The script only
   holds friendlier names and one-line explanations for known ones.
-- Only a complete record in which everything passed says "Passed". An unknown mark, a result that the nightly before
-  had and this one lacks, or a newer `DATE-destination-checks` record takes that away. A record the script can't
+- Only a complete record in which everything passed says "Passed". An unknown mark or note, a result that one of the
+  three nightlies before had and this one lacks, or a newer `DATE-destination-checks` record takes that away. A record the script can't
   read is shown as unreadable, never skipped.
 - Record text is untrusted: it's escaped, and links and file names must match a strict pattern.
 - `nightly-report.js` compares the times in the page with the visitor's clock and says when the newest nightly

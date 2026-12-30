@@ -85,6 +85,12 @@ class Verdicts(unittest.TestCase):
         self.assertIn("It was tried twice.", words)
         self.assertNotIn("report-passed report-card", out)
 
+    def test_a_check_that_was_unsupported_before_did_not_work_before(self):
+        mark = (DESKTOPS[0], "Region")
+        out = page(parse(marks={mark: "🔴"}), parse("26.1227.11876", marks={mark: "➖"}))
+        self.assertIn("1 of 9 checks failed", card(out))
+        self.assertNotIn("it worked", out)
+
     def test_unverified_and_unsupported_never_pass(self):
         out = page(parse(marks={(DESKTOPS[0], "Region"): "⚪", (DESKTOPS[1], "Region"): "➖"}))
         self.assertIn("Not fully checked 1 of 9 checks has no clear result, 1 not supported.", card(out))
@@ -94,12 +100,16 @@ class Verdicts(unittest.TestCase):
     def test_a_second_try_is_visible(self):
         run = parse(notes=["mint (ubuntu24.04) · Recording → upload · ⚪ → 🟢"])
         self.assertEqual(run.find("mint (ubuntu24.04)", "Recording → upload").status, "retried")
+        run_long = parse(notes=["aurora (appimage) · Two-minute recording · 🔴 → 🟢"])
+        self.assertEqual(run_long.find("aurora (appimage)", report.MONITOR).status, "retried")
         self.assertRegex(text(page(run)), r"Needed a second try .*? Linux Mint : Recording → upload")
 
     def test_a_destination_problem_after_the_run_takes_the_pass_away(self):
         out = page(parse(), destination_day="2026-12-30")
         self.assertIn("Needs attention", card(out))
         self.assertLess(out.index("Upload destinations needed attention"), out.index("report-card"))
+        # A calendar day has no time zone, so the script must not move it.
+        self.assertIn("needed attention on December 30, 2026</strong>", out)
 
 
 class Records(unittest.TestCase):
@@ -118,13 +128,33 @@ class Records(unittest.TestCase):
                 self.assertIn("Not fully checked", card(page(parse(marks={(DESKTOPS[0], "Region"): mark}))))
         self.assertIn("Not fully checked", card(page(parse(marks={("S3", None): "✅"}))))
 
-    def test_a_contradicting_second_try_is_not_a_pass(self):
-        self.assertIn("Not fully checked", card(page(parse(notes=["mint (ubuntu24.04) · Region · 🔴 → 🔴"]))))
+    def test_a_contradicting_or_unknown_second_try_is_not_a_pass(self):
+        for marks in ("🔴 → 🔴", "🔴 → 🟡", "🟡 → 🟢", "🔴 → "):
+            with self.subTest(marks=marks):
+                self.assertIn("Not fully checked", card(page(parse(notes=[f"mint (ubuntu24.04) · Region · {marks}"]))))
+
+    def test_a_note_nobody_understands_is_shown_and_not_a_pass(self):
+        for note in ("mint (ubuntu24.04) · Recording → upload", "newos (deb) · Region · 🔴 → 🟢", "Something else"):
+            with self.subTest(note=note):
+                out = page(parse(notes=[note]))
+                self.assertIn("Not fully checked The record has 1 note this page doesn't understand.", card(out).replace("&#x27;", "'"))
+                self.assertIn(f"<li>{note}</li>", out)
+
+    def test_an_explained_problem_beside_a_pass_is_not_a_pass(self):
+        self.assertIn("Not fully checked", card(page(parse(notes=["S3 · Cleanup unconfirmed, further uploads paused"]))))
 
     def test_results_missing_since_the_last_record_are_not_a_pass(self):
         out = page(parse(desktops=DESKTOPS[:1], places=PLACES[:1]), parse("26.1227.11876"))
         self.assertIn("Not fully checked 4 of 9 checks have no clear result.", card(out))
         self.assertIn("Missing from the record", out)
+
+    def test_repeated_omissions_do_not_bring_the_pass_back(self):
+        cut = [parse(v, desktops=DESKTOPS[:1]) for v in ("26.1229.12248", "26.1228.4", "26.1228.3", "26.1228.2")]
+        full = parse("26.1227.11876")
+        self.assertIn("Not fully checked", card(page(*cut[:2], full)))
+        self.assertIn("Not fully checked", card(page(*cut[:3], full)))
+        # After that the desktop counts as retired, or removing one would block every pass for a month.
+        self.assertIn("Passed All 6 checks passed.", card(page(*cut, full)))
 
     def test_changed_or_cut_records_are_unreadable(self):
         good = record()
