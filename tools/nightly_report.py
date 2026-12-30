@@ -385,7 +385,7 @@ def second_tries(run):
     for desktop in dict.fromkeys(r.where for r in run.having("retried")):
         checks = [r.check for r in run.having("retried") if r.where == desktop]
         if len(run.checks) > 1 and set(run.checks) <= set(checks):  # The whole column of the table, and maybe a long recording.
-            checks = [f"all {len(run.checks)} checks in the table below", *(c for c in checks if c not in run.checks)]
+            checks = [f"all {len(run.checks)} desktop checks", *(c for c in checks if c not in run.checks)]
         what = ", ".join(GROUPS.get(c, c) for c in checks)
         out.append(f"<li><strong>{esc(desktop_name(desktop))}</strong>: {esc(what)}</li>")
     return out
