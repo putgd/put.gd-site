@@ -28,6 +28,7 @@ def pages() -> list[str]:
     """The committed pages and stylesheet, plus the built user guide when it exists."""
     guide = PUBLIC / "userguide"
     extra = sorted(p.relative_to(PUBLIC).as_posix() for p in guide.rglob("*") if p.suffix in (".html", ".css"))
+    extra += [name for name in ["nightly-report.html"] if (PUBLIC / name).exists()]
     return PAGES + STYLES + extra
 MARK = re.compile(r"<!--r:([^>]+?)-->(.*?)<!--/r:\1-->", re.S)
 ASSET = re.compile(r"(/_site/[A-Za-z0-9_./@-]+\.(?:css|js|svg|webp|avif|png|woff2))(?![?\w])")

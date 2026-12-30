@@ -10,6 +10,9 @@ on:
     types: [release-published]
   schedule:
     - cron: "17 */6 * * *"
+    # The nightly tests start at 12:30 UTC and usually finish by 13:05. Pick up their results.
+    - cron: "20 13 * * *"
+    - cron: "35 14 * * *"
   workflow_dispatch:
 
 permissions:
@@ -71,6 +74,16 @@ jobs:
           python3 tools/releases.py --out public/_site/releases.json --feed-dir public/update/v1 --listing-out "$RUNNER_TEMP/github-releases.json"
           python3 tools/changelog.py --releases "$RUNNER_TEMP/github-releases.json"
           python3 tools/userguide.py
+
+      - name: Build the nightly test report
+        # Problems here never hold up downloads or the rest of the site: the published page stays, and it
+        # tells visitors itself when it's out of date.
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CODENAME: ${{ vars.SITE_CODENAME_GUARD }}
+        run: python3 tools/nightly_report.py --releases "$RUNNER_TEMP/github-releases.json"
 
       - name: Keep the internal design codename off the site
         # The word lives in a repository variable so it never appears in this repository.

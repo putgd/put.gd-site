@@ -35,7 +35,22 @@ jobs:
           python3 tools/userguide.py --releases "$RUNNER_TEMP/releases.json"
           cat "$RUNNER_TEMP"/update/v1/*.json
 
+      - name: Build the nightly test report from the published records (dry run)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CODENAME: ${{ vars.SITE_CODENAME_GUARD }}
+        run: python3 tools/nightly_report.py --releases "$RUNNER_TEMP/github-releases.json"
+
       - name: Render the page and check its references
         run: |
           python3 tools/render.py --releases "$RUNNER_TEMP/releases.json"
           node --check cloudfront/download-redirect.js
+
+      - name: Check the nightly test report in a browser and take its pictures
+        run: python3 tools/nightly_report_review.py --out "$RUNNER_TEMP/nightly-report"
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: nightly-report-pictures
+          path: ${{ runner.temp }}/nightly-report

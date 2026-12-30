@@ -20,6 +20,7 @@ JavaScript; no build step.
 | `public/_site/shots/` | Real windows from a released build on a lab desktop, dark and light, AVIF and WebP, with `shots.json` (build, desktop, demo-media credits). Written by `tools/shots/`; see [its README](tools/shots/README.md). |
 | `guide/` | The user guide at <https://app.put.gd/userguide>: Markdown pages in `guide/docs/`, the page order in `zensical.toml`, the site chrome in `overrides/`. `guide/README.md` is the writing guide. |
 | `tools/userguide.py` | Builds the guide with [Zensical](https://zensical.org/) into `public/userguide/` (not committed) inside the homepage's header and footer, as flat `.html` pages with root-absolute links, so `/userguide` and `/userguide/<page>.html` are plain S3 keys. See [User guide](#user-guide). |
+| `tools/nightly_report.py`, `nightly_report.html`, `public/_site/nightly-report.js` | The nightly test results at <https://app.put.gd/nightly-report>; see [Nightly test report](#nightly-test-report). |
 | `tools/render.py` | Fills the release details into `index.html` between `<!--r:KEY-->` markers, checks every `/_site/` reference, and at deploy time stamps asset URLs with `?v=<sha>`. Download links follow the stable channel once one exists, nightly until then. |
 | `tools/releases.py` | Builds `releases.json` and the update feeds from the GitHub releases: `stable` is the newest non-prerelease, `nightly` the newest nightly prerelease (`vYY.MDD.N-nightly`, or `v0.Y.Z-nightly.N` before [put.gd-desktop #373](https://github.com/putgd/put.gd-desktop/issues/373)). Refuses to write a feed that breaks contract v1. |
 | `tools/test_season.py`, `season.test.js` | Offline tests for the season dates, midnight rescheduling and clean-up. Needs Node. |
@@ -99,10 +100,36 @@ The build is strict: a broken link fails the deploy. The deploy publishes the in
 `userguide` key and the rest under `userguide/`; `/userguide/` with a slash works once the router
 rule in `cloudfront/download-redirect.js` is applied with `terraform -chdir=infra apply`.
 
+## Nightly test report
+
+<https://app.put.gd/nightly-report> shows whether the last tested nightly passed, by desktop and check, with
+upload destinations, second tries, pictures and earlier nightlies. `tools/nightly_report.py` builds it at
+deploy time from the newest 30 `records/DATE-nightly-VERSION/README.md` in
+[put.gd-evidence](https://github.com/putgd/put.gd-evidence) into `public/nightly-report.html` and
+`public/nightly-report/` (not committed).
+
+- Checks, desktops and destinations come from the record, so new ones appear by themselves. The script only
+  holds friendlier names and one-line explanations for known ones.
+- Only a complete record in which everything passed says "Passed". An unknown mark, a result that the nightly before
+  had and this one lacks, or a newer `DATE-destination-checks` record takes that away. A record the script can't
+  read is shown as unreadable, never skipped.
+- Record text is untrusted: it's escaped, and links and file names must match a strict pattern.
+- `nightly-report.js` compares the times in the page with the visitor's clock and says when the newest nightly
+  is waiting for its test, when results are late and when the page itself is out of date. That needs no deploy.
+- If the build fails, the deploy goes on without it and the published page and pictures stay.
+
+```bash
+python3 tools/releases.py --listing-out /tmp/github-releases.json
+python3 tools/nightly_report.py --releases /tmp/github-releases.json
+```
+
+The Check workflow opens the page in Chrome, tests it and keeps the pictures as the `nightly-report-pictures` artifact.
+
 ## Deploying
 
 Every push to `main` deploys. The workflow also runs when put.gd-desktop publishes a release
-(`repository_dispatch` with type `release-published`), every six hours as a backstop, and by hand
+(`repository_dispatch` with type `release-published`), every six hours as a backstop, twice after the daily nightly tests
+(13:20 and 14:35 UTC), and by hand
 from the Actions tab. It assumes an AWS role through GitHub OIDC; no long-lived keys are stored. The repository uses
 GitHub's immutable OIDC subject, so the role trusts `repo:putgd@368084315/put.gd-site@1426482917:environment:production`
 and the same repository's `ref:refs/heads/main` (see `infra/iam.tf`). `github_owner_ids` in `infra/variables.tf`
