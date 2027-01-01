@@ -55,13 +55,13 @@ Hold ++shift++ to keep a line level or at 45°, or to draw a square or a circle.
 
 Paste with ++ctrl+v++ or choose **Insert image → Choose image file…** for a PNG or JPEG. Drag the picture to move it or pull a handle to resize it. You can move it separately until you close the editor. A saved PNG reopens as one picture.
 
-**Upload** in the editor skips the automatic private text check. Use **Quick redact** on the combined image and check it yourself before sharing.
+Even if you turned on the automatic check for private text, **Upload** in the editor skips it. Use **Quick redact** on the combined image and check it yourself before sharing.
 
 ## Quick redact
 
 **Quick redact**, a menu in the **Redact** tool's side panel, finds private text and covers it with ordinary Redact marks. It looks for **Email addresses**, **Phone numbers**, **IP addresses**, **Card numbers**, **Keys and tokens**, **My username and name** and [**My redaction list**](sensitive-text.md#your-own-words-and-patterns), or **All of these**.
 
-Quick redact also looks for IBANs, license keys, meeting passcodes and QR codes with contact or payment details. Choose **Remove suggestions** to clear its suggestions.
+**Card numbers** also looks for IBANs and SEPA payment QR codes. **Email addresses** and **Phone numbers** can pick up contact QR codes. **Keys and tokens** looks for license keys, meeting passcodes and Wi-Fi passwords, including those with German, French or Spanish labels. Choose **Remove suggestions** to clear its suggestions.
 
 Adjust a suggestion with **Select** (++v++), or undo the whole run with one ++ctrl+z++. Quick redact reads text with the languages and [recognition engine](copy-text.md#recognition-engine) set in [**Settings → Text & redaction**](settings.md#text-redaction).
 

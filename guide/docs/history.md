@@ -110,9 +110,9 @@ An upload that put.gd refused before sending anything keeps a **Didn't start** r
 
 ## Delete a capture from this computer
 
-Select a capture you saved locally without uploading and press ++delete++. Check the file names before you confirm **Delete…**. The saved file and its original go to the trash and the entry leaves History. Files you changed and originals saved by older versions can stay behind. Check the folders shown.
+Right-click a capture you saved only on this computer and choose **Delete…**. Check the file names before you click **Delete**. The saved file and its original go to the trash and the entry leaves History. Files you changed and originals saved by older versions can stay behind. Check the folders shown.
 
-If the item is in an unfinished album, remove it from the album first. For hosts such as Uguu, **Delete…** leaves the online file and link working.
+If the item is in an unfinished album, remove it from the album first. You can also delete local copies after a failed upload or after deleting the online file. For hosts such as Uguu, **Delete…** leaves the online file and link working.
 
 ## Delete a file from its destination
 

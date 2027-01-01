@@ -45,7 +45,7 @@ To see what your own desktop supports, open **Settings → Advanced → Desktop 
 
 Budgie 10.10 on Wayland, as in Fedora 44 and Ubuntu Budgie 26.04, is supported. Budgie 10.9 runs on X11 and works as Cinnamon does.
 
-**Capture window.** This needs labwc 0.20 or newer. Fedora 44 and Ubuntu 26.04 ship an older one, so the **Capture window** button shows a warning there. Capture a region instead.
+**Capture window.** Apps that draw their own title bar, such as Firefox, can have black margins. On Wayland, window capture needs labwc 0.20 or newer. Fedora 44 and Ubuntu 26.04 ship an older one, so the **Capture window** button shows a warning there. Capture a region instead.
 
 **Hotkeys.** A key Budgie already uses, such as ++print-screen++, is reported as a conflict in **Settings → Hotkeys** and left alone.
 
@@ -69,7 +69,7 @@ Plasma runs on either, so these also depend on your session.
 
 | | X11 | Wayland |
 | --- | --- | --- |
-| **Capture window** | Anything overlapping the window appears in the image. | GNOME includes its menus and tooltips. Plasma includes the title bar and leaves out shadows. On Budgie, apps that draw their own title bar can have black margins. |
+| **Capture window** | Anything overlapping the window appears in the image. | GNOME includes its menus and tooltips. Plasma includes the title bar and leaves out shadows. Budgie leaves out the desktop’s title bar. |
 | **Region selection** | Close any open menu first. | GNOME's selector opens over an open menu. Plasma closes the menu. |
 
 To include a menu on any desktop, use [Screenshot first](capture.md#capture-an-open-menu). To upload from your file manager on any of them, see [Upload from your file manager](file-manager.md).

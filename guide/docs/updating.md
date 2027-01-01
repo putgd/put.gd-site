@@ -80,7 +80,7 @@ On GNOME Wayland, log out and back in to load the new extension. Restarting the 
 
 put.gd checks the download and replaces your AppImage, keeping its name. It won't update during a recording or upload, or when the folder isn't writable or is short of space, and says which.
 
-From 27.101 on, opening a newer AppImage replaces the running version. If you update by hand, keep the new file in the same folder and make it executable.
+From 27.101 on, if put.gd is idle and you open a newer AppImage on the same channel, the new version takes over. The old file stays on disk. To keep **Launch at login** working when you update by hand, replace the old file in the same folder and make the new one executable.
 
 ### If the new version won't start
 

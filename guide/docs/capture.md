@@ -15,7 +15,7 @@ Use **Edit** for an image, **Record** for video, or **Copy text** to read the sc
 
 In the tray, choose **Capture region** or open **Other captures**. You can change the keys in [Hotkeys](settings.md#hotkeys).
 
-The put.gd window closes during a screen capture to stay out of the picture.
+The put.gd window closes during a screen capture to stay out of the picture. On Linux Mint, KDE Plasma and Hyprland, wait for warnings and notifications with buttons to disappear first. On Mint, wait for upload links to disappear too.
 
 <picture class="shot">
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/capture-menu-light.avif 1368w, /_site/shots/capture-menu-light@2x.avif 2736w">
@@ -135,7 +135,7 @@ Pins appear in later captures. Click a pin and press ++esc++ to close it, or cho
 
 Open the arrow beside **Copy text** or choose **Copy from region** in the tray. Both tools freeze the screen. Press ++esc++ to cancel.
 
-- **Pick screen color** shows the color under the pointer. Use the arrow keys to move one pixel at a time. Click to copy. Choose hex, RGB or HSL in **Settings → Capture → Color picker format**.
+- **Pick screen color** shows the color under the pointer. Use the arrow keys to move one pixel at a time. Click to copy. Choose hex, RGB or HSL in **Settings → Capture → Region selection → Color picker format**.
 - **Pixel ruler** shows the width, height and diagonal as you drag. Let go and press ++enter++ to copy the width and height. Across screens with different scales, you get only logical pixels.
 
 On GNOME Wayland, log out and back in after updating to use these tools and pins.

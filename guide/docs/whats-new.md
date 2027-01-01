@@ -7,9 +7,10 @@ Keep a picture in view while you work, combine screenshots and find an unfinishe
 !!! warning "Finish every recording first"
     Save, upload or discard each recording you have open for review. Version 26.1221.9027 deletes unsaved recordings when it quits.
 
-If you recorded a scaled display and can't save, keep the review open. On GNOME, try WebM, GIF or MP4 with H.265. For a whole screen on KDE Plasma at 125% on a 1920 × 1080 display, try GIF or WebP. At 150% or higher on that display, no format works in the old version.
+??? note "Can't save a recording of a scaled display?"
+    Keep the review open. On GNOME, try WebM, GIF or MP4 with H.265. For a whole screen on KDE Plasma at 125% on a 1920 × 1080 display, try GIF or WebP. At 150% or higher on that display, no format works in the old version.
 
-If you still can't save, copy `working.mkv` from the newest folder in `~/.local/share/putgd/recording/` before closing the review. **This is the original. Anything you covered or cut out is still there.**
+    If you still can't save, copy `working.mkv` from the newest folder in `~/.local/share/putgd/recording/` before closing the review. **This is the original. Anything you covered or cut out is still there.**
 
 After a [package update](updating.md), choose **Restart put.gd** in the notification. If you don't see it, quit put.gd and open it again. Captures and recordings can fail until you restart.
 
@@ -27,13 +28,25 @@ Open the arrow beside **Copy text**.
 
 In the [editor](edit.md#combine-pictures), paste a second picture, point to a detail with **Speech bubble** or enlarge it with **Magnifier**.
 
-The editor skips the automatic check for private text when you upload. Use **Quick redact** and check the whole picture yourself. It can miss text.
+If you turned on the automatic check for private text, it skips uploads from the editor. Use **Quick redact** and check the whole picture yourself. It can miss text.
 
 ## Find an unfinished recording
 
-If put.gd quits or you log out before you finish, open **History → Manage → Open recovered recordings**. [Recovered recordings](record.md#recover-a-recording) have no cuts, blurs or covers. Delete them yourself when you're done.
+If put.gd quits or you log out before you finish, open **History → Manage → Open recovered recordings**. [Recovered recordings](record.md#recover-a-recording) have no cuts, blurs or covers.
 
 You can now save recordings of scaled displays. On Wayland you can also drag the recording bar out of the way.
+
+## Also new
+
+- Screenshots and edited pictures save faster. So do MP4 and WebM recordings if you haven't resized, covered or drawn on them.
+- put.gd starts faster when you have a large History.
+- In [History](history.md#delete-a-capture-from-this-computer), use **Delete…** to move a capture saved only on this computer to the trash.
+- On Hyprland, choose **Capture window** in the tray and click the window you want.
+- put.gd asks your desktop to keep the screen on while you record.
+- On scaled displays, pictures look smaller and sharper at 100% in the editor. Your files stay the same.
+- [Removing a destination](destinations.md#remove-a-destination) deletes its saved login unless another destination uses it.
+- Recovered recordings take up disk space until you delete them.
+- On slow connections, several files upload faster together with SFTP, WebDAV, Nextcloud and Google Drive.
 
 ## Check before sharing
 

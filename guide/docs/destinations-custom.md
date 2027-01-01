@@ -173,4 +173,8 @@ To use a literal `{`, `}`, `|` or `\` in any template, put `\` before it.
 
 Check the field named in History. Look for the file on the server before choosing **Retry upload**, which sends it again.
 
-For a password or key, keep **Secret** on and change the server to leave it out of links. For a public value such as an album ID in a header, parameter or argument, turn off **Secret** on that row and enter it again. If **Body text** also holds a password, keep it secret and remove the public value from the body.
+For a password or key, keep **Secret** on and change the server to leave it out of links. For a public value such as an album ID, check where you entered it.
+
+- In a header, parameter or **Form fields** row, turn off **Secret** and enter the value again.
+- If **Body text** contains no credentials, turn off **Secret** beside it and enter the body again. If it also contains a password or key, keep **Secret** on, remove the public value and choose **Save to keychain** or **Use for this session**.
+- For **Other secret values**, put the public value directly in the address and remove it from the list.

@@ -58,8 +58,8 @@ How captures and recordings are taken.
 </picture>
 
 - **Main capture button** sets the action at the top of the window. Use its arrow to choose a different action just once.
-- **Color picker format** sets how [Pick screen color](capture.md#pick-a-color-or-measure-an-area) copies a color. Choose hex (the default), RGB or HSL.
 - **Region selection** sets **While selecting**: **Live desktop** (the default), or **Screenshot first** so open menus and tooltips are included. Recording always selects over the live desktop.
+    - **Color picker format** sets how [Pick screen color](capture.md#pick-a-color-or-measure-an-area) copies a color. Choose `#RRGGBB` (the default), `rgb(r, g, b)` or `hsl(h, s%, l%)`.
 - **Capture delay** sets **Wait before capturing**, the same choice as in the main capture menu. **Also delay captures started by a hotkey** is off by default. See [capture after a delay](capture.md#capture-after-a-delay).
 - **History previews** keeps thumbnails on this device even when you don’t save the original. **High** also saves a larger preview up to 1,280 pixels. Choose **Low** for thumbnails only. **Manage preview storage…** opens the storage limit in **Advanced**.
 - **Scrolling capture** sets **Maximum height (px)**, **Start with auto-scroll** and **Auto-scroll goes to the top first**. See [Capture a scrolling page](scrolling.md).
@@ -203,7 +203,7 @@ An entry whose problem went away later, such as a retry that worked, says **Reso
 - **Keep history for** defaults to **Forever**. **Keep files for retry** defaults to 7 days.
 - **Desktop support details** lists what your desktop offers put.gd: capture, hotkeys, the tray, recording and click rings.
 - **Resource limits** opens the limits for uploads, images, the clipboard and memory. **Reset resource and history limits…** restores these limits and the **History** limits above. Performance and Diagnostics stay as they are.
-- In **Resource limits**, set how long GIF and WebP recordings can be after cuts and how many pixels fit on the longest side.
+- Under **Resource limits → Animated GIF and WebP**, set **Maximum duration** after cuts and **Longest side** in pixels.
 - Under **Resource limits → Logs**, set **Keep logs for** and **Space per folder**. The defaults are 14 days and 50 MB each for logs and false-alarm reports. Lowering either limit can delete older files.
 - **Performance** has **Unhinged mode**, off by default. Turned on, put.gd may use more of the processor to read text, encode recordings and make previews, so that work finishes sooner while your other apps may slow down. Its memory limits stay.
 - **Diagnostics** holds **Keep detailed debug logs for 24 hours**, **Clear logs…**, **Last unclean exit** and **Diagnostics package**. Logs and packages stay on this computer unless you choose to upload a package.
