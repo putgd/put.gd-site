@@ -16,7 +16,7 @@ Have put.gd read each capture before it uploads, and warn you or cover it when i
 **Card numbers**, **Keys and tokens** and **My redaction list** start on **Warn**. **Email addresses**, **Phone numbers**, **IP addresses** and **My username and name** start **Off**, because many screenshots show some of those. **Apply to all kinds** sets them all at once.
 
 !!! warning "It only covers what it detects"
-    Recognition can miss very small, faint or low-contrast text, and a number split across two lines. A capture that uploads without a prompt can still show something private. Look before you share.
+    Recognition can miss words under red spelling lines, very small, faint or low-contrast text, and a number split across two lines. A capture that uploads without a prompt can still show something private. Look before you share.
 
 ## When it finds something
 
@@ -56,7 +56,7 @@ When nothing in the capture is secret, choose **Upload anyway**.
 
 Region, window, monitor, desktop and [scrolling](scrolling.md) captures, images uploaded from the clipboard, and PNG and JPEG files you upload [from your file manager](file-manager.md).
 
-Not checked: **Capture region & edit**, recordings, other kinds of file, and retries of an earlier upload. A capture that only saves on this computer isn't read either.
+The editor skips this check, including for pictures you paste or insert. Use [Quick redact](edit.md#quick-redact) and check the picture yourself. The check also skips recordings, other kinds of file and retries of an earlier upload. A capture that only saves on this computer isn't read either.
 
 The check uses the languages and [recognition engine](copy-text.md#recognition-engine) chosen in **Settings → Text & redaction → Text recognition**. It takes under half a second for a typical region, and longer for a screen full of small text. IP address checks skip `127.0.0.1` and `0.0.0.0`.
 

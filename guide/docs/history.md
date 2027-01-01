@@ -51,9 +51,16 @@ Select a thumbnail in **Filmstrip**. Press ++left++ or ++right++ to move between
 - **Save a copy…** and **Copy image** are in the **⋯** menu.
 - **Copy path** shows where an [SFTP](destinations-sftp.md) upload with no link address went on the server.
 
+## Open a notification
+
+Click a capture or upload notification to see the item in History. If it offers to open a link, it opens the page instead, with these exceptions.
+
+- On X11 outside Linux Mint, choose **Open** in History to open the link.
+- On Debian 13 with KDE Plasma and on Budgie, both on Wayland, the browser may stay hidden. Bring it back from the panel.
+
 ## Find the original address
 
-In nightly builds, if you [shorten public links](settings.md#shorteners), **Copy link** copies the short address. History also shows the original address and the shortener’s name.
+If you [shorten public links](settings.md#shorteners), **Copy link** copies the short address. History also shows the original address and the shortener’s name.
 
 If the shortener refuses the link or times out, the upload still succeeds. History explains what happened and **Copy link** copies the original address. A timed-out request may have created a link, so put.gd won’t try it again.
 
@@ -61,7 +68,7 @@ If the shortener refuses the link or times out, the upload still succeeds. Histo
 
 ## Shortened clipboard links
 
-In nightly builds, [shorten a clipboard link](settings.md#shorten-a-clipboard-link) and find it under **History → Shortened links**. Search for either address or the shortener’s name. **Copy link** copies the short address.
+[Shorten a clipboard link](settings.md#shorten-a-clipboard-link) and find it under **History → Shortened links**. Search for either address or the shortener’s name. **Copy link** copies the short address.
 
 **Remove from History only** leaves the short link working. When available, **Delete from the shortener** removes it at the service. TinyURL requires a paid plan and a token with the **Delete TinyURL** permission. If put.gd can’t confirm deletion, check the link at the service.
 
@@ -100,6 +107,12 @@ An item marked **Capture failed**, **Edit failed** or **Upload failed** with no 
 </picture>
 
 An upload that put.gd refused before sending anything keeps a **Didn't start** row with the reason. It isn't counted as a failure. Select it to see which files were refused, then see [Upload didn't start](troubleshooting.md#upload-didnt-start).
+
+## Delete a capture from this computer
+
+Select a capture you saved locally without uploading and press ++delete++. Check the file names before you confirm **Delete…**. The saved file and its original go to the trash and the entry leaves History. Files you changed and originals saved by older versions can stay behind. Check the folders shown.
+
+If the item is in an unfinished album, remove it from the album first. For hosts such as Uguu, **Delete…** leaves the online file and link working.
 
 ## Delete a file from its destination
 

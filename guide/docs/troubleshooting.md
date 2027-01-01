@@ -193,7 +193,7 @@ A notification names the problem and the files.
 - **No local path:** network locations need the `gvfs-fuse` package.
 - **Empty file:** put.gd won't upload a file of 0 bytes.
 - **Over the limit:** raise **Largest file**, **Files in a batch** or **Largest batch** in **Settings → Advanced → Resource limits**.
-- **You updated put.gd:** quit put.gd from its tray menu, then try again.
+- **You updated put.gd.** [Restart put.gd](updating.md#after-a-package-update), then try again.
 
 ### Recording will not start
 
@@ -249,4 +249,4 @@ Only for source builds, or if you chose to use your own app. Official packages d
 
 ### Full error reference
 
-Every error code and its recovery is in the [desktop app's error reference](https://github.com/putgd/put.gd-desktop/blob/nightly/docs/user/errors.md).
+Every error code and its recovery is in the [desktop app's error reference](https://github.com/putgd/put.gd-desktop/blob/v27.101.13331/docs/user/errors.md).

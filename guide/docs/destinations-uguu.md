@@ -23,7 +23,7 @@ There is no public Uguu service in put.gd. This is for an Uguu install that you,
 ## What to expect
 
 - **Links are public.** Anyone with a link can open the file.
-- **put.gd can't delete a file.** Uguu has no way to delete through its API. Files go when your server expires them, or when you delete them on the server. History says so instead of offering **Delete from destination**.
+- **put.gd can't delete a file.** Uguu has no way to delete through its API. Files go when your server expires them, or when you delete them on the server. **Delete…** in History removes only your local copy. Anyone with the link can still open the online file.
 - **The server sets the limits**: the largest file, how long files stay and which types it refuses.
 - **No encrypted links or albums.** Uguu refuses `.html` files by default and can't replace a file.
 - **No account.** put.gd keeps no credentials for Uguu.

@@ -46,3 +46,7 @@ An album needs a destination whose links open as a web page over https (or over 
 ## Private details
 
 With [Check for private details](sensitive-text.md) on, put.gd checks every PNG and JPEG picture in the album when you click **Share album**, and names the item it found something in.
+
+## If History says Nothing to add
+
+Check the reasons shown for up to three images. If you moved a local copy, open **Album** and use **Add images…** to select it in its new folder.

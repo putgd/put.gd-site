@@ -37,7 +37,7 @@ Files over 50 MiB upload in pieces that Nextcloud joins on the server, which can
 
 ### Signing out
 
-**Sign out** removes the app password from put.gd and asks your Nextcloud to cancel it. If the server can't be reached, remove the `put.gd` entry under **Personal settings → Security → Devices & sessions** yourself. Sign out **before** you change the **Server** address: an app password works only on the server that made it.
+**Sign out** removes the app password from put.gd and asks your Nextcloud to cancel it. Removing the destination does the same unless another destination uses the login. If the server can't be reached, remove the `put.gd` entry under **Personal settings → Security → Devices & sessions** yourself. Sign out **before** you change the **Server** address: an app password works only on the server that made it.
 
 ## WebDAV
 
@@ -88,4 +88,4 @@ With **Link address** empty, put.gd copies the WebDAV address of the file, which
     6. Pick a **Folder**, click **Test upload and link**, then **Make default**.
 
 ??? note "WebDAV servers that don't protect against overwrites"
-    put.gd asks the server not to replace an existing file, and not to delete a file that changed since the upload. The test checks that your server honours both and shows a warning under the form if it doesn't. Uploads still work. On such a server, two uploads of the same name at the same moment can replace each other, and **Delete from destination…** can remove a file that was replaced since. If the server can't identify a file's version at all, deleting from History isn't available.
+    put.gd asks the server not to replace an existing file, and not to delete a file that changed since the upload. The test checks that your server honours both and shows a warning under the form if it doesn't. Uploads still work. On such a server, uploads from this copy of put.gd keep separate files, but another app or computer uploading the same name at the same time can still replace yours, and **Delete from destination…** can remove a file that was replaced since. If the server can't identify a file's version at all, deleting from History isn't available.

@@ -23,7 +23,11 @@ Nothing is saved or uploaded. put.gd reads the area on your computer and never l
 
 The text comes first, then what each QR, Micro QR, Data Matrix or Aztec code holds, one per line. put.gd never opens a link it finds. If it finds nothing, the notification says **No text found** and your clipboard stays as it was.
 
-Recognition can make mistakes with unusual fonts, small type and columns, so check what you paste. After about 16 seconds you get what was read so far. Select a smaller area for the rest.
+Check what you paste. **Copy text** can drop a space between words in capitals or after “I”. In terminal commands, check for a lowercase L read as a 1.
+
+On large pages, columns usually copy one at a time and tables row by row. Wide gaps can split tables into columns. Tesseract can skip parts of a very large picture without warning. Try **PaddleOCR (default)** in **Settings → Text & redaction**.
+
+Images over 24 megapixels are too large. After about 16 seconds you get what was read so far. Select a smaller area for the rest.
 
 !!! warning "Your clipboard manager may keep the text"
     put.gd doesn't mark the copy as private. If you use a clipboard manager, clear sensitive text there.
@@ -61,7 +65,7 @@ With Tesseract and the languages left on **Automatic**, put.gd can often spot li
 
 In the [editor](edit.md), choose the **Copy text** tool (++g++).
 
-Drag across words to select them, then use **Copy selection** or **Copy all text** in the side panel. Words under a **Redact** are never read, but **Blur** doesn't hide text from this tool.
+It reads inserted pictures inside the crop too. Changing a picture, the crop or a redaction clears the old result. Drag across words to select them, then use **Copy selection** or **Copy all text** in the side panel. Words under a **Redact** are never read, but **Blur** doesn't hide text from this tool.
 
 ## From History
 

@@ -46,7 +46,7 @@ The list shows each destination's state: **Ready to test**, **Connected** once a
 
 ## Shorten public links
 
-In nightly builds, [set up a shortener](settings.md#shorteners) once. Open a destination and choose it under **Public links → Shorten links**. Leave **None** selected to keep the original address.
+[Set up a shortener](settings.md#shorteners) once. Open a destination and choose it under **Public links → Shorten links**. Leave **None** selected to keep the original address.
 
 ## Choose the default destination
 
@@ -87,3 +87,7 @@ The new order saves right away and also sets the order of the **Destination** li
 3. Click **Remove destination** to confirm.
 
 Your history, your local copies and the files already in storage all stay. The confirmation says how many History items were uploaded there, and History marks them **Destination removed**. If the default or an exception used this destination, that choice is cleared, so check **Settings → Save & share** afterwards.
+
+## Remove a destination
+
+Removing a destination leaves uploaded files where they are. put.gd deletes its saved login from the system keychain unless another destination uses it. For Proton Drive, it also signs out at Proton. See [deleting files from History](history.md#delete-a-file-from-its-destination).

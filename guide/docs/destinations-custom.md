@@ -168,3 +168,9 @@ These read the server's reply, in **URL**, **Thumbnail URL**, **Deletion URL** a
 | `{secret:key}` | A stored secret, in **Deletion URL** only and on its own | `https://up.example.com/del/{json:id}/{secret:arguments/token}` |
 
 To use a literal `{`, `}`, `|` or `\` in any template, put `\` before it.
+
+## If a link contains a saved secret
+
+Check the field named in History. Look for the file on the server before choosing **Retry upload**, which sends it again.
+
+For a password or key, keep **Secret** on and change the server to leave it out of links. For a public value such as an album ID in a header, parameter or argument, turn off **Secret** on that row and enter it again. If **Body text** also holds a password, keep it secret and remove the public value from the body.

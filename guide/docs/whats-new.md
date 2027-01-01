@@ -1,34 +1,55 @@
-# What's new in 26.1216
+# What's new in 27.101
 
-The redesigned window puts your usual capture one click away. Browse photos in a filmstrip, share an album with one link, and read text offline.
+Keep a picture in view while you work, combine screenshots and find an unfinished recording after put.gd closes.
 
-<picture class="shot">
-  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/history-light.avif 1368w, /_site/shots/history-light@2x.avif 2736w">
-  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/history-dark.avif 1368w, /_site/shots/history-dark@2x.avif 2736w">
-  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/history-light.webp 1368w, /_site/shots/history-light@2x.webp 2736w">
-  <img src="/_site/shots/history-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/history-dark.webp 1368w, /_site/shots/history-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="History with recent uploads in a list and a preview of the selected capture on the right.">
-</picture>
+## Before you update
 
-## Choose your main capture
+!!! warning "Finish every recording first"
+    Save, upload or discard each recording you have open for review. Version 26.1221.9027 deletes unsaved recordings when it quits.
 
-Open [Settings → Capture](settings.md#capture) and set **Main capture button** to the action you use most. For a different capture, open its arrow. The button still remembers your usual choice.
+If you recorded a scaled display and can't save, keep the review open. On GNOME, try WebM, GIF or MP4 with H.265. For a whole screen on KDE Plasma at 125% on a 1920 × 1080 display, try GIF or WebP. At 150% or higher on that display, no format works in the old version.
 
-Use **Edit** for a region, an existing file or the clipboard. To mark up a long page, try [Capture scrolling region & edit](scrolling.md#edit-it-first).
+If you still can't save, copy `working.mkv` from the newest folder in `~/.local/share/putgd/recording/` before closing the review. **This is the original. Anything you covered or cut out is still there.**
 
-## Find and share files
+After a [package update](updating.md), choose **Restart put.gd** in the notification. If you don't see it, quit put.gd and open it again. Captures and recordings can fail until you restart.
 
-- In [History](history.md#browse-a-filmstrip), choose **Filmstrip** and move between pictures with the arrow keys. Press ++space++ for a larger preview.
-- Open the arrow beside **Upload** to [choose files](file-manager.md#choose-files-from-putgd). Each file gets its own row in History.
-- Use **Album** to [share several images](albums.md) in the order you choose, with a title and captions.
-- Choose **Link format** under [Save & share](settings.md#save-share) to paste a plain link, Markdown or HTML.
+On GNOME Wayland, log out and back in once to load the updated extension for pins, the color picker and the pixel ruler.
 
-## New destinations
+## Keep a reference on screen
 
-Add [Dropbox](destinations-dropbox.md), [Google Drive](destinations-gdrive.md) or [Google Cloud Storage](destinations-gcs.md). For public links, see [Imgur](destinations-imgur.md), [Catbox and Litterbox](destinations-catbox.md) and [Uguu](destinations-uguu.md).
+Open the arrow beside **Copy text**.
 
-## Read text offline
+- [Pin to screen](capture.md#pin-a-picture) keeps part of your screen above other windows. Move pins out of the way before taking another screenshot.
+- [Pick screen color](capture.md#pick-a-color-or-measure-an-area) copies a color as hex, RGB or HSL.
+- **Pixel ruler** measures an area. Press ++enter++ to copy its dimensions.
 
-[Copy text](copy-text.md#recognition-engine) uses the included PaddleOCR model by default. If it can't run, put.gd uses Tesseract. Your saved engine choice carries over.
+## Show what you mean
+
+In the [editor](edit.md#combine-pictures), paste a second picture, point to a detail with **Speech bubble** or enlarge it with **Magnifier**.
+
+The editor skips the automatic check for private text when you upload. Use **Quick redact** and check the whole picture yourself. It can miss text.
+
+## Find an unfinished recording
+
+If put.gd quits or you log out before you finish, open **History → Manage → Open recovered recordings**. [Recovered recordings](record.md#recover-a-recording) have no cuts, blurs or covers. Delete them yourself when you're done.
+
+You can now save recordings of scaled displays. On Wayland you can also drag the recording bar out of the way.
+
+## Check before sharing
+
+- If you scroll too far during a [scrolling capture](scrolling.md), scroll back to where you want to stop and choose **Done**. Check long lists for missing or repeated rows.
+- [Copy text](copy-text.md) can leave out a space between words in capitals or read a lowercase L as a 1 in a command.
+- If an upload notification doesn't bring up your browser, [open the link from History](history.md#open-a-notification).
+
+See all [known problems in 27.101](https://github.com/putgd/put.gd-desktop/releases/tag/v27.101.13331#known-issues).
+
+## Earlier: 26.1221
+
+[Shorten public upload links](settings.md#shorteners) by destination or shorten a link on your clipboard. The service sees the full address. You can also [install put.gd on NixOS](index.md#nixos).
+
+## Earlier: 26.1216
+
+Choose your [main capture button](settings.md#capture), browse [History as a filmstrip](history.md#browse-a-filmstrip) and share an [album](albums.md) with one link. [Copy text](copy-text.md) reads offline with PaddleOCR. New [destinations](destinations.md) include Dropbox, Google Drive, Google Cloud Storage, Imgur, Catbox, Litterbox and Uguu.
 
 ## Earlier: 26.1201
 

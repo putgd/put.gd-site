@@ -47,6 +47,8 @@ The result goes where **Capture region** sends its captures. put.gd forgets the 
 1. Click the window you want. put.gd does not capture its own windows.
 2. Press ++ctrl+shift+2++, or choose **Capture window**.
 
+On Hyprland, **Capture window** in the tray outlines the window under the pointer. Click to choose it or press ++esc++ to cancel. If there's only one choice, put.gd takes it straight away. The hotkey always takes the active window.
+
 Support varies by desktop. See [your desktop](desktops.md).
 
 ## Capture monitor
@@ -55,6 +57,8 @@ Support varies by desktop. See [your desktop](desktops.md).
 2. Choose **Capture monitor**. It has no key until you set one.
 
 You get that one monitor at its full size, instead of the wide picture **Capture desktop** makes of all of them.
+
+On Budgie with several monitors, move the mouse until the pointer shows so put.gd can tell which monitor you want.
 
 ## Capture desktop
 
@@ -66,12 +70,12 @@ A delay gives you time to open a menu, hover over a button or hold a key before 
 
 1. Open **Capture delay** from the arrow beside the main capture button, in the tray menu, or in **Settings → Capture**. All three show the same choice.
 2. Choose **3 seconds**, **5 seconds** or **10 seconds**.
-3. Start a region, window, monitor or desktop capture, **Repeat last region**, **Capture region & edit**, **Copy text from region** or **Copy image from region**.
+3. Start a region, window, monitor or desktop capture, **Repeat last region**, **Capture region & edit**, **Copy text from region**, **Copy image from region** or **Pin to screen**.
 
 A small pill at the top of the screen counts down. It never appears in the picture. Click it to cancel. The delay stays until you set it back to **None**.
 
 - For a region, you drag the area first and the countdown runs afterwards. With **Screenshot first**, the countdown runs first.
-- A window or monitor capture takes the active window, or the monitor under the pointer, when the countdown ends.
+- A window or monitor capture takes the active window, or the monitor under the pointer, when the countdown ends. On Hyprland, the tray asks you to pick the window then.
 - A capture started with a key doesn't wait, unless you turn on **Also delay captures started by a hotkey** in **Settings → Capture → Capture delay**.
 - Scrolling captures and recordings never wait. If the screen is locked when the countdown ends, nothing is captured.
 
@@ -116,3 +120,22 @@ Go to **Settings → Save & share**, or open the **Output** submenu in the tray 
 ## Make captures look finished
 
 **Capture style** puts each screenshot on a backdrop with padding, rounded corners and a shadow before it uploads. It starts off. See [Style your screenshots](style.md).
+
+## Pin a picture
+
+1. Open the arrow beside **Copy text** or choose **Copy from region** in the tray.
+2. Choose **Pin to screen** and drag around what you want to keep in view.
+3. Drag the picture to move it. Scroll to zoom or hold ++ctrl++ and scroll to change how see-through it is.
+
+You can also pin a saved picture from its menu in **History** or use the pin in the editor. Pinning saves and uploads nothing.
+
+Pins appear in later captures. Click a pin and press ++esc++ to close it, or choose **Close all pins** in the same menu as **Pin to screen**. You can have up to 12 pins. They close when put.gd quits.
+
+## Pick a color or measure an area
+
+Open the arrow beside **Copy text** or choose **Copy from region** in the tray. Both tools freeze the screen. Press ++esc++ to cancel.
+
+- **Pick screen color** shows the color under the pointer. Use the arrow keys to move one pixel at a time. Click to copy. Choose hex, RGB or HSL in **Settings → Capture → Color picker format**.
+- **Pixel ruler** shows the width, height and diagonal as you drag. Let go and press ++enter++ to copy the width and height. Across screens with different scales, you get only logical pixels.
+
+On GNOME Wayland, log out and back in after updating to use these tools and pins.

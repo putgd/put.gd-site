@@ -33,32 +33,42 @@ Hide private details, add marks to an image, and upload only the finished result
 | **Pen** | ++p++ | Draws freehand |
 | **Highlight** | ++h++ | Marks text like a highlighter pen |
 | **Text** | ++t++ | Adds one line of text |
+| **Speech bubble** | ++q++ | Click, type and press ++enter++. Drag the tip to point to a detail |
+| **Magnifier** | ++m++ | Drag over a detail, choose **Round** or **Rectangle** and set **Magnification** from 2× to 8× |
 | **Step number** | ++n++ | Drops a numbered disc at each click, counting up from 1 |
 | **Redact** | ++x++ | Covers an area with solid black and removes those pixels |
 | **Blur** | ++b++ | Blurs or pixelates an area |
 | **Style** | ++s++ | Puts the image on a backdrop. See [Style your screenshots](style.md) |
 | **Copy text** | ++g++ | Reads the text in the image. See [Copy text from the screen](copy-text.md#in-the-editor) |
 
-Hold ++shift++ to keep a line level or at 45°, or to draw a square or a circle. ++ctrl+z++ undoes, and ++ctrl+1++ zooms to 100% so you can check the edges of a redaction. **Keyboard help** in the side panel lists more keys.
+Hold ++shift++ to keep a line level or at 45°, or to draw a square or a circle. ++ctrl+z++ undoes, and ++ctrl+1++ zooms to 100% so you can check the edges of a redaction. At 100%, each image pixel takes up one screen pixel. **Keyboard help** in the side panel lists more keys.
 
 ??? note "Highlight, Step number and drawing over marks"
     - **Highlight** snaps to lines of text: click a word, double-click a whole line, or drag along one. Hold ++shift++ and click to add a word, or hold ++alt++ to draw a free box.
     - For **Step number**, change **Next number** in the side panel to start somewhere else. Deleting a step leaves the other numbers as they are.
-    - Any drawing tool can drag an existing mark. To draw a new mark on top of one, hold ++ctrl++.
+    - Most drawing tools can drag an existing mark. To draw a new mark on top of one, hold ++ctrl++.
 
 !!! warning "Blur and Pixelate are not private"
     They can leave enough detail to guess the text. Use **Redact** for passwords, tokens, names and anything else private.
+
+## Combine pictures
+
+Paste with ++ctrl+v++ or choose **Insert image → Choose image file…** for a PNG or JPEG. Drag the picture to move it or pull a handle to resize it. You can move it separately until you close the editor. A saved PNG reopens as one picture.
+
+**Upload** in the editor skips the automatic private text check. Use **Quick redact** on the combined image and check it yourself before sharing.
 
 ## Quick redact
 
 **Quick redact**, a menu in the **Redact** tool's side panel, finds private text and covers it with ordinary Redact marks. It looks for **Email addresses**, **Phone numbers**, **IP addresses**, **Card numbers**, **Keys and tokens**, **My username and name** and [**My redaction list**](sensitive-text.md#your-own-words-and-patterns), or **All of these**.
 
+Quick redact also looks for IBANs, license keys, meeting passcodes and QR codes with contact or payment details. Choose **Remove suggestions** to clear its suggestions.
+
 Adjust a suggestion with **Select** (++v++), or undo the whole run with one ++ctrl+z++. Quick redact reads text with the languages and [recognition engine](copy-text.md#recognition-engine) set in [**Settings → Text & redaction**](settings.md#text-redaction).
 
 !!! warning "Quick redact only suggests"
-    Recognition can miss text. Check the image yourself before you upload.
+    It can miss small text or words with a red spelling line under them. Check the image yourself before you upload.
 
-To have every capture checked before it uploads, see [Check for private details before uploading](sensitive-text.md).
+For automatic checks outside the editor, see [Check for private details before uploading](sensitive-text.md).
 
 ## Finish your edit
 

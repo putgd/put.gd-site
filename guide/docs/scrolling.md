@@ -14,6 +14,8 @@ Get one tall image of something longer than your screen, such as a web page, a d
 3. Scroll down with the mouse wheel, the touchpad, the keys or the scrollbar. The image grows as the page moves.
 4. Click **Done** at the end, or press your scrolling capture key again.
 
+Scrolled too far? Scroll back and choose **Done**. The image ends at the bottom of your rectangle. If you go all the way back to the start or above it, you keep everything you scrolled past.
+
 The result is one PNG. It goes to your default output, unless you give **Capture scrolling region** its own [exception](settings.md#save-share).
 
 ## Edit it first
@@ -41,7 +43,13 @@ Click **Auto-scroll** on the bar. put.gd turns the wheel in small steps and fini
 
 **Cancel** throws everything away. Nothing is saved, uploaded or added to History.
 
+Warnings about missing, repeated or out-of-order parts also appear in History. They don't stop an upload. Check the image against the page even if you see no warning.
+
 ## Limits
+
+- In Dolphin, Auto-scroll can skip or repeat rows when file names differ only by a number.
+- In GNOME Terminal at 125% or 150%, capture stops at the first screen.
+- In LibreOffice Calc at 125%, select less than the full window width. Auto-scroll can be slow and warn even when all rows are there.
 
 - The image stops at **Maximum height** in **Settings → Capture → Scrolling capture**: 30,000 pixels to begin with, and anything from 2,000 to 60,000. You keep what was captured, with a note that the page continues.
 - The rectangle has to lie on one monitor and be at least 64 pixels each way.
@@ -54,7 +62,7 @@ Click **Auto-scroll** on the bar. put.gd turns the wheel in small steps and fini
 - Videos, carousels and other things that change in place appear as they were first seen.
 - A long blank stretch stops auto-scroll, which keeps the image so far. Start another capture below it for the rest.
 - Keep the pointer off links while you scroll yourself, or a link's address or tooltip can end up in the image.
-- Close other apps' notifications over the rectangle first. put.gd hides its own while you capture.
+- Move pins away and wait for notifications to disappear before you start.
 
 ## On your desktop
 

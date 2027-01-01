@@ -108,6 +108,7 @@ With a **Link address** whose server opens `.html` files as web pages over HTTPS
 ## Good to know
 
 - **Names.** An upload never replaces a file on the server. A taken name follows **When a name exists** under **Settings → Save & share → File names**.
+- **Several uploads.** With a password or a key file, put.gd can use up to four connections. With an SSH agent, uploads take turns. Deleting a file during an upload may ask you to confirm another sign-in.
 - **Cancelling** an upload removes the part already written, or tells you which file to check.
 - **Deleting.** **Delete from destination…** in [History](history.md) checks the server's key and that the file hasn't changed before it removes it.
 - **Saved secrets.** See [unlocking saved credentials](destinations-s3.md#unlocking-saved-credentials).
