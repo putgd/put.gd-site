@@ -89,7 +89,7 @@ You get a fresh link to the same file, with nothing uploaded again. If your save
 
 Choose **All items → Failed uploads**.
 
-- **Retry upload** sends every file of that upload that hasn't arrived yet.
+- If put.gd quit during an upload, look for **Retry upload** when you reopen History. It sends every file of that upload that hasn't arrived yet.
 - **Retry local save** saves the local copy again without uploading.
 - **Save diagnostics…** saves a report you can [send for help](troubleshooting.md#get-help).
 

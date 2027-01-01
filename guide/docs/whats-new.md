@@ -41,7 +41,7 @@ You can now save recordings of scaled displays. On Wayland you can also drag the
 - [Copy text](copy-text.md) can leave out a space between words in capitals or read a lowercase L as a 1 in a command.
 - If an upload notification doesn't bring up your browser, [open the link from History](history.md#open-a-notification).
 
-See all [known problems in 27.101](https://github.com/putgd/put.gd-desktop/releases/tag/v27.101.13331#known-issues).
+See **Known issues** near the end of the [27.101 release notes](https://github.com/putgd/put.gd-desktop/releases/tag/v27.101.13331#:~:text=Known%20issues).
 
 ## Earlier: 26.1221
 

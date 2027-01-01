@@ -29,7 +29,7 @@ To see what your own desktop supports, open **Settings → Advanced → Desktop 
 
 **Install.** Plasma works on Wayland or X11 with nothing extra to install. The AppImage needs Plasma 6. On Plasma 5.27 it says so and exits, so use the DEB. Aurora uses the AppImage.
 
-**Region selection.** On Wayland, a crosshair and rectangle appear over the live desktop. On X11 it works as on Cinnamon.
+**Region selection.** On Wayland, a crosshair and rectangle appear over the live desktop. If the outline shows up in your screenshot, capture it again. On X11 it works as on Cinnamon.
 
 **Recording.** On Wayland, Plasma 6.6 and later leave the recording bar out of your video. Debian 13's older Plasma doesn't, so the bar can appear when you record a whole monitor.
 

@@ -10,7 +10,7 @@ Change how put.gd behaves, from where captures go to which keys start them.
 </picture>
 
 1. From the tray menu, choose **Settings**.
-2. Pick **General**, **Capture**, **Save & share**, **Text & redaction**, **Shorteners**, **Hotkeys**, **Advanced** or **Error log**.
+2. Pick **General**, **Capture**, **Save & share**, **Shorteners**, **Text & redaction**, **Hotkeys**, **Advanced** or **Error log**.
 3. Make your change.
 
 ## How settings save

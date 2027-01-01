@@ -1,6 +1,6 @@
 # Record the screen
 
-Record an area of your screen, with your voice if you like, tidy up the clip, then choose what happens to it. Nothing is saved or uploaded until you choose.
+Record an area of your screen, with your voice if you like, tidy up the clip, then choose what happens to it. Only **Upload** sends it to your destination. If put.gd closes before you finish, it keeps the original on this computer.
 
 <picture class="shot">
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/record-bar-light.avif 1278w, /_site/shots/record-bar-light@2x.avif 2556w">
@@ -36,7 +36,7 @@ On Wayland, drag the background of the bar to move it. put.gd asks the desktop t
 | **Smaller video — MP4 (H.265)** | Smaller files, but Firefox and Chrome on Linux can't play these links. |
 | **Browser video — WebM (VP9)** | Browsers, except older Safari. |
 | **Animated GIF** | Short silent clips. By default, up to 60 seconds and 1280 pixels on the longest side. |
-| **Animated WebP — silent** | The same limits as GIF, in a smaller file. |
+| **Animated WebP — silent** | Short silent clips with the same limits as GIF. |
 
 Change the limits for GIF and WebP in **Settings → Advanced → Resource limits**. Trim a long clip to fit. put.gd scales larger pictures down.
 
@@ -72,6 +72,8 @@ When you stop, the review opens. A clip that needs no changes can go straight to
 | Draw on the video | Select a time range, open **Annotate** and drag an arrow or shape on the picture. With no range selected, the mark lasts for the whole recording |
 | Change when a drawing appears | Drag either end of its bar below the filmstrip, or edit **Shows from** and **Until** |
 | Undo | ++ctrl+z++ |
+
+If covers overlap, drag the top edge of the timeline up to see more rows. Scroll over the rows to reach the others.
 
 Click **Edits** above the timeline to list each trim, cut, cover and drawing. The preview is silent, but the sound stays in the file. **Format** switches between MP4, WebM, GIF and WebP, and GIF and WebP count only the time you keep.
 

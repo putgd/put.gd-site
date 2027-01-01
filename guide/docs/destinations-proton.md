@@ -41,7 +41,7 @@ A Proton link opens a Proton Drive share page, not the image itself, so chat app
 
 ## Common mistakes
 
-- **"The private keychain is unavailable."** Your desktop has no default keyring, or it is locked. Create or unlock your login keyring, for example in GNOME's Passwords and Keys, then click **Connect Proton Drive…** again.
+- **"The private keychain is unavailable."** Your desktop has no default keyring, or it is locked. Create or unlock your login keyring, for example in GNOME’s Passwords and Keys. Choose **Check account and folder**. Reconnect only if Proton asks you to sign in again.
 - **A large file is refused.** If your Proton Drive is full, free up space. If the file is over your plan's limit for one file, upload a smaller file or change plan.
 - **An upload stalls.** Check your connection. An upload can keep going as long as it makes progress.
 - **You renamed the upload folder in Proton.** Click **Refresh folders** beside **Upload folder** to show the new name. Uploads keep going to the same folder.

@@ -104,7 +104,7 @@ The old version stays beside the AppImage as a hidden file until the new one has
 
 ## Switch between nightly and stable
 
-Switching [from nightly to stable](index.md#stable-or-nightly) usually installs an older version.
+Switching [from nightly to stable](index.md#stable-or-nightly) usually installs an older version. Before installing an older version outside put.gd, copy `~/.config/putgd/config.json` somewhere safe. See [how to recover missing settings](troubleshooting.md#my-destinations-and-hotkeys-disappeared-after-a-downgrade).
 
 === "AppImage"
 

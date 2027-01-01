@@ -103,7 +103,7 @@ An `http://` address works without asking only for a server on this computer. Fo
 
 - **Token didn't save after import.** Click **Save to keychain** (**Use for this session** if **Credential storage** is **This session only**) under **Credentials** right after importing.
 - **Reply can't be read.** If your server compresses the upload reply, turn compression off for that route.
-- **Link refused for repeating a secret.** A long ID such as an album ID can look like a key. If your server's links repeat it, clear **Secret** on its row.
+- **Link refused for repeating a secret.** Check [which field to change](#if-a-link-contains-a-saved-secret) before you retry.
 - **ShareX features put.gd doesn't have.** Prompts (`{select}`, `{prompt}`, `{inputbox}`, `{outputbox}`), URL shorteners and sharing services are refused on import, with a reason. Date and random codes such as `%y` are kept as plain text, with a note.
 
 ## Good to know

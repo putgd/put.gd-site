@@ -90,4 +90,8 @@ Your history, your local copies and the files already in storage all stay. The c
 
 ## Remove a destination
 
-Removing a destination leaves uploaded files where they are. put.gd deletes its saved login from the system keychain unless another destination uses it. For Proton Drive, it also signs out at Proton. See [deleting files from History](history.md#delete-a-file-from-its-destination).
+Removing a destination leaves uploaded files where they are. put.gd removes the login it saved in your keychain unless another destination uses it. It keeps passphrases for older encrypted links.
+
+Finish uploads first. For Proton Drive, put.gd also tries to sign out at Proton. If that fails, check Settings for where to end the session yourself.
+
+See [deleting files from History](history.md#delete-a-file-from-its-destination).
