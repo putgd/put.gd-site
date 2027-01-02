@@ -48,7 +48,8 @@ LEGEND = {"passed": "It worked.", "retried": "It failed or couldn't finish, then
           "unknown": "The record has a result this page doesn't know."}
 
 # Friendlier names for what the lab tests today. Anything else is shown as the record names it.
-NAMES = {"ubuntu": "Ubuntu", "kubuntu": "Kubuntu", "mint": "Linux Mint", "gnome44": "Fedora GNOME", "budgie": "Fedora Budgie",
+NAMES = {"ubuntu": "Ubuntu 26.04", "kubuntu": "Kubuntu 26.04", "ubuntu2610": "Ubuntu 26.10", "kubuntu2610": "Kubuntu 26.10",
+         "mint": "Linux Mint", "gnome44": "Fedora GNOME", "budgie": "Fedora Budgie",
          "aurora": "Aurora", "omarchy": "Omarchy", "nixos-hyprland": "NixOS Hyprland"}
 PACKAGES = {"ubuntu24.04": "Ubuntu 24.04 package", "ubuntu26.04": "Ubuntu 26.04 package", "fedora44": "Fedora 44 package",
             "fedora45": "Fedora 45 package", "archlinux": "Arch package", "appimage": "AppImage"}
