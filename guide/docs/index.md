@@ -22,7 +22,7 @@ The Hannah Montana Linux v26 live ISO comes without `curl`. Install `curl` befor
     curl -fsSL https://app.put.gd/install | sh
     ```
 
-It picks the right package for Ubuntu 24.04 or 26.04, Linux Mint 22, Debian 13, Fedora 44 or 45, and Arch-based systems such as EndeavourOS, CachyOS and Omarchy. On Hannah Montana Linux v26 it picks the Debian 13 package. Anywhere else, it installs the AppImage.
+It picks the right package for Ubuntu 24.04, Ubuntu or Kubuntu 26.04 or 26.10, Linux Mint 22, Debian 13, Fedora 44 or 45, and Arch-based systems such as EndeavourOS, CachyOS and Omarchy. On Hannah Montana Linux v26 it picks the Debian 13 package. Anywhere else, it installs the AppImage.
 
 ??? note "What the installer does"
     - It checks the download against the release's checksums before it installs anything.
@@ -61,7 +61,7 @@ If you'd rather not run the installer, each package comes as a stable release an
 
         1. Download the package for your release:
             - Ubuntu 24.04 or Linux Mint 22: [stable](https://app.put.gd/dl/stable/ubuntu24.04) or [nightly](https://app.put.gd/dl/nightly/ubuntu24.04)
-            - Ubuntu or Kubuntu 26.04: [stable](https://app.put.gd/dl/stable/ubuntu26.04) or [nightly](https://app.put.gd/dl/nightly/ubuntu26.04)
+            - Ubuntu or Kubuntu 26.04 or 26.10: [stable](https://app.put.gd/dl/stable/ubuntu26.04) or [nightly](https://app.put.gd/dl/nightly/ubuntu26.04)
         2. Open a terminal in your download folder.
         3. Install the package:
 
