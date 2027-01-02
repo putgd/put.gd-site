@@ -148,7 +148,7 @@ Repository variables: `AWS_DEPLOY_ROLE_ARN`, `SITE_BUCKET`, `CLOUDFRONT_DISTRIBU
 | Link | Goes to |
 | --- | --- |
 | `https://app.put.gd/dl/stable/ubuntu24.04` | current stable DEB for Ubuntu 24.04 and Mint 22 |
-| `https://app.put.gd/dl/stable/ubuntu26.04` | current stable DEB for Ubuntu 26.04 |
+| `https://app.put.gd/dl/stable/ubuntu26.04` | current stable DEB for Ubuntu and Kubuntu 26.04 and 26.10 |
 | `https://app.put.gd/dl/stable/debian13` | current stable DEB for Debian 13 and Hannah Montana Linux v26 |
 | `https://app.put.gd/dl/stable/fedora44` | current stable RPM for Fedora 44 |
 | `https://app.put.gd/dl/stable/fedora45` | current stable RPM for Fedora 45 (from 26.1124) |
