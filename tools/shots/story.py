@@ -1,6 +1,4 @@
-"""The demo story, driven on a physical desktop's real session. put.gd is
-driven through putgd-cli; drags, clicks and keys are real input sent over
-the host's loopback VNC (at 200%, the lab's input agent); every frame is read back from that VNC stream.
+"""Drive the demo through putgd-cli and the container desktop.
 
 Each step that feeds a shot records anchor rectangles (screen pixels) and one
 frame per theme. Behind the windows is our own full-screen backdrop: it turns
@@ -99,15 +97,15 @@ def find_id(result, *keys):
 
 
 class Story:
-    def __init__(self, host, rfb, input, cfg, media, frames_dir, log):
-        self.host, self.rfb, self.input, self.cfg, self.media = host, rfb, input, cfg, media
+    def __init__(self, host, display, cfg, media, frames_dir, log):
+        self.host, self.input, self.cfg, self.media = host, display, cfg, media
         self.frames_dir, self.log = frames_dir, log
         self.pace = cfg['pace']
         self.themes = cfg['themes']
         self.anchors, self.frames, self.uploads = {}, {}, []
         self.theme = None
-        self.screen = [rfb.width, rfb.height]
-        self.scale = 2 if host.cfg.get('hidpi') else 1  # frames and input are in device pixels
+        self.screen = list(display.frame().size)
+        self.scale = 2  # frames and input are in device pixels
         self.workspace_moved = False
 
     # -- pacing, frames, input -------------------------------------------------
@@ -115,9 +113,7 @@ class Story:
         time.sleep(self.pace['step'])
 
     def grab(self):
-        width, height, data = self.rfb.frame()
-        self.screen = [width, height]
-        return imaging.from_bgrx(width, height, data)
+        return self.input.frame()
 
     def backdrop(self, color):
         self.host.agent('send', 'backdrop', f'color {color}')
@@ -134,7 +130,7 @@ class Story:
         self.backdrop(MAGENTA)
         deadline, last, box, frame = time.monotonic() + settle, None, None, None
         grabs = 0
-        # Two grabs at least: over a slow VNC a 4K grab can take most of `settle`, and a
+        # Two grabs at least: a 4K grab can take most of `settle`, and a
         # stable window needs one grab to compare with the next.
         while time.monotonic() < deadline or grabs < 2:
             grabs += 1
@@ -150,9 +146,6 @@ class Story:
         else:
             box = None
         if not box:
-            if frame is not None and len(frame.getcolors(4) or []) == 1:
-                raise StoryError('the VNC picture shows one flat colour and never turned magenta: the screencast feeding '
-                                 'the VNC server looks frozen (check the wall tile)')
             if frame is not None:
                 frame.save(os.path.join(self.frames_dir, f'locate-failed-{int(time.time())}.png'))
             raise StoryError('no stable window on a visible backdrop (did the app open? is the backdrop covering the screen?)')
@@ -253,25 +246,7 @@ class Story:
         self.input.click(40 * self.scale, self.screen[1] - 40 * self.scale)
         time.sleep(0.6)
 
-    def open_app(self, name, argv, expect_min=(400, 300), attempts=3):
-        """Launch a viewer/player and locate its window. Starting video playback sometimes
-        freezes the screencast that feeds the VNC (the picture stops changing until the
-        player exits); then stop that player, wait for live frames and launch it again."""
-        for attempt in range(1, attempts + 1):
-            try:
-                return self._open_app_once(name, argv, expect_min)
-            except StoryError as error:
-                if 'frozen' not in str(error) or attempt == attempts:
-                    raise
-                self.log(f'  {name}: the VNC picture froze while it started; relaunching ({attempt}/{attempts - 1})')
-                self.close_app(name)
-                deadline = time.monotonic() + 30
-                while imaging.color_fraction(self.grab(), imaging.LOCATE_COLOR) < 0.9:
-                    if time.monotonic() > deadline:
-                        raise StoryError('the VNC picture stayed frozen after the player stopped (check the wall tile)')
-                    time.sleep(1.0)
-
-    def _open_app_once(self, name, argv, expect_min):
+    def open_app(self, name, argv, expect_min=(400, 300)):
         self.focus_backdrop()
         log_mark = self.host.run(f'grep -c "^token" {self.host.run_dir}/logs/backdrop.log || true').strip()
         self.host.agent('send', 'backdrop', 'token')
@@ -281,7 +256,7 @@ class Story:
                 raise StoryError('the backdrop gave no activation token')
             time.sleep(0.3)
         self.host.agent('spawn', name, 'viewer', '--activate', '--', *argv)
-        deadline = time.monotonic() + 60  # a 4K grab over the lab's VNC can take seconds
+        deadline = time.monotonic() + 60
         while True:
             time.sleep(2.0)
             if not self.host.agent('alive', name)['alive']:
@@ -291,7 +266,7 @@ class Story:
                 box = self.locate(settle=6.0)
             except StoryError as error:
                 self.log(f'  {name}: no window located yet')
-                if 'frozen' in str(error) or time.monotonic() > deadline:
+                if time.monotonic() > deadline:
                     raise StoryError(f'{name}: {error}') from error
                 continue
             if box[2] >= expect_min[0] * self.scale and box[3] >= expect_min[1] * self.scale:
@@ -310,6 +285,56 @@ class Story:
         return [round(x + fx * w), round(y + fy * h), round(fw * w), round(fh * h)]
 
     # -- steps -------------------------------------------------------------------
+    def screen_tool(self, step):
+        viewer = self.open_app('viewer', self.host.cfg['viewer'] + [self.media[step['media']]])
+        self.anchors[step['id']] = {'viewer': viewer}
+        x, y, w, h = self.inner(viewer, step['selection'])
+        action = step['action']
+        if action == 'pin':
+            self.pin(step, (x, y), (x + w, y + h))
+            return
+        for theme in ('dark', 'light'):
+            self.set_theme(theme)
+            self.park()
+            self.cli('action.invoke', {'action': action})
+            time.sleep(2)
+            if action == 'pickcolor':
+                self.park(x, y)
+            else:
+                self.drag((x, y), (x + w, y + h), hold=True)
+            self.keep(step['id'], theme)
+            self.input.key('esc')
+            if action == 'ruler':
+                self.release((x + w, y + h))
+            time.sleep(1)
+        self.close_app('viewer')
+        self.set_theme('dark')
+
+    def pin(self, step, start, end):
+        self.set_theme('dark')
+        self.park()
+        self.cli('action.invoke', {'action': 'pin'})
+        time.sleep(2)
+        self.drag(start, end)
+        time.sleep(1)
+        pin, = self.cli('pin.list')['pins']
+        self.close_app('viewer')
+        self.cli('ui.show', {'view': 'history'})
+        self.cli('ui.history', {'action': 'showCategory', 'category': 'images'})
+        self.cli("ui.history", {"action": "clearSelection"})
+        self.cli('pin.set', {'id': pin['id'], 'x': 750, 'y': 390, 'zoom': 200})
+        time.sleep(2)
+        box = self.locate()
+        self.anchors[step['id']] = {'viewer': box}
+        for theme in ('dark', 'light'):
+            self.set_theme(theme)
+            self.park(1600, 880)
+            self.keep(step['id'], theme)
+        self.cli('pin.close', {'id': pin['id']})
+        self.input.click(box[0] + 650, box[1] + 50)
+        self.input.key('alt', 'f4')
+        self.set_theme('dark')
+
     def region_capture(self, step):
         viewer = self.open_app('viewer', self.host.cfg['viewer'] + [self.media[step['media']]])
         self.backdrop(self.themes[self.theme]['backdrop'].lstrip('#'))
@@ -372,8 +397,11 @@ class Story:
     def record(self, step):
         clip = f"{self.host.run_dir}/media/{step['id']}-clip.webm"
         start, seconds = step['clip']['start'], step['clip']['seconds']
+        # Hold the first dune frame while both themes show the recording bar.
+        slow, lead = float(step['clip']['slow']), float(step['clip']['lead'])
+        filters = f'setpts={slow}*PTS,fps=24,scale=1920:-2,tpad=start_duration={lead}:start_mode=clone:stop_duration=8:stop_mode=clone'
         self.host.run(f"ffmpeg -hide_banner -loglevel error -y -ss {start} -t {seconds} -i "
-                      f"{self.media[step['media']]} -an -vf scale={1920 if self.scale > 1 else 1280}:-2 -c:v libvpx-vp9 -deadline realtime -cpu-used 8 -b:v 8M "
+                      f"{self.media[step['media']]} -an -vf '{filters}' -c:v libvpx-vp9 -deadline realtime -cpu-used 8 -b:v 8M "
                       f"-row-mt 1 {clip}", timeout=300)
         player = self.open_app('player', self.host.cfg['player'] + [clip])
         self.backdrop(self.themes[self.theme]['backdrop'].lstrip('#'))
@@ -416,8 +444,7 @@ class Story:
         self.step_pause()
         self.park()
         window = self.locate()
-        # Recording start times drift, so no fixed moment is safe: the demo clip has fades and
-        # dissolves. Show the frame with the most contrast.
+        # Recording start times drift. Choose a sharp frame of the figure among the dunes.
         x, y, w, h = window
         video_box = (x + w // 4, y + h // 6, x + 3 * w // 4, y + h // 2)
         def contrast(playhead):
@@ -428,8 +455,21 @@ class Story:
         self.cli('recording.review', {'id': rid, 'action': 'seek', 'time': round(best * us)})
         self.log(f'  showing the recording at {best} s')
         width, height = self.cli('recording.inspect', {'id': rid})['canvas']
+        # The figure moves between takes. Find the darkest detail in the
+        # lower-left dunes, leaving a small gap between it and the arrowhead.
+        from PIL import ImageFilter
+        time.sleep(1)
+        preview = self.grab().convert('L').filter(ImageFilter.BoxBlur(2))
+        left, top = x + w // 6, y + 96
+        pw, ph = w * 2 // 3, round(w * 2 / 3 * height / width)
+        shade, px, py = min((preview.getpixel((left + i, top + j)), i, j)
+                            for i in range(round(.12 * pw), round(.32 * pw))
+                            for j in range(round(.50 * ph), round(.76 * ph)))
+        if shade > 95:
+            raise StoryError('The figure is missing from the dunes')
         self.cli('recording.review', {'id': rid, 'action': 'armAnnotation', 'kind': 'arrow'})
-        points = [[round(width * .18), round(height * .72)], [round(width * .40), round(height * .49)]]
+        points = [[round(width * .43), round(height * .29)],
+                  [round(width * (px / pw + .012)), round(height * (py / ph - .017))]]
         self.cli('recording.review', {'id': rid, 'action': 'placeAnnotation',
                                       'annotation': {'points': points, 'color': '#ffb53c', 'size': 8}})
         time.sleep(1.0)
@@ -861,9 +901,31 @@ class Story:
         menu of its file open: Upload with put.gd is what the reader is shown. The file is
         selected from the keyboard and the menu opened with the Menu key, so no position
         inside the file manager's window is assumed."""
-        folder = f'{self.host.run_dir}/upload'
-        if self.host.run(f'ls {folder} 2>/dev/null | wc -l').strip() == '0':
-            raise StoryError('the upload folder is empty; the file-upload step must run first')
+        from pathlib import Path
+        import shutil
+        folder = Path.home() / 'Pictures' / 'Apollo'
+        folder.mkdir(parents=True, exist_ok=True)
+        photo = folder / 'blue-marble.jpg'
+        if not photo.exists():
+            shutil.copyfile(self.media['blue-marble'], photo)
+        if list(folder.iterdir()) != [photo]:
+            raise StoryError('unexpected files in the demo folder')
+        # The sandboxed thumbnail service is optional in the container. Populate
+        # Files' private thumbnail cache from the same verified NASA picture.
+        from PIL import Image, PngImagePlugin
+        import hashlib
+        uri = photo.as_uri()
+        key = hashlib.md5(uri.encode(), usedforsecurity=False).hexdigest()
+        info = PngImagePlugin.PngInfo()
+        info.add_text('Thumb::URI', uri)
+        info.add_text('Thumb::MTime', str(int(photo.stat().st_mtime)))
+        with Image.open(photo) as original:
+            for size, group in ((256, 'large'), (128, 'normal')):
+                cache = Path(self.host.run_dir) / 'viewer/cache/thumbnails' / group
+                cache.mkdir(parents=True, exist_ok=True)
+                original.thumbnail((size, size))
+                original.save(cache / f'{key}.png', pnginfo=info)
+        folder = str(folder)
         boxes = []
         for theme in ('dark', 'light'):
             self.set_theme(theme)
@@ -967,7 +1029,7 @@ class Story:
             time.sleep(1.5)
 
     def run(self, steps=None):
-        handlers = {'region-capture': self.region_capture, 'edit': self.edit, 'record': self.record,
+        handlers = {'screen-tool': self.screen_tool, 'region-capture': self.region_capture, 'edit': self.edit, 'record': self.record,
                     'file-upload': self.file_upload, 'history': self.history, 'destinations': self.destinations,
                     'destination': self.destination, 'settings': self.settings, 'tray': self.tray,
                     'file-manager': self.file_manager, 'about': self.about,

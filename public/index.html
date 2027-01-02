@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>put.gd for Linux</title>
-<meta name="description" content="Screenshots, recordings and files, uploaded to storage you control. A native Linux app for GNOME, KDE Plasma and Cinnamon.">
+<meta name="description" content="Screenshots, recordings and files, uploaded to storage you control. A native Linux app for GNOME, KDE Plasma, Cinnamon, Budgie and Hyprland.">
 <meta name="theme-color" content="#18181b" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f6f6f7" media="(prefers-color-scheme: light)">
 <link rel="canonical" href="https://app.put.gd/">
@@ -44,7 +44,7 @@
   <p class="lede">Screenshots, recordings and files. Uploaded to storage you control.</p>
   <div class="hero-install">
     <p class="actions">
-      <a class="btn btn-primary" href="https://app.put.gd/dl/nightly/appimage">Download for Linux</a>
+      <a class="btn btn-primary" href="https://app.put.gd/dl/stable/appimage">Download for Linux</a>
       <a class="btn-quiet" href="#install">DEB and RPM</a>
     </p>
     <div class="install-command">
@@ -59,7 +59,7 @@
       </div>
     </div>
   </div>
-  <p class="status"><span class="dot" aria-hidden="true"></span><!--r:status-->Nightly 26.1102.3797 · Updated 2 Nov<!--/r:status--></p>
+  <p class="status"><span class="dot" aria-hidden="true"></span><!--r:status-->Stable 27.101.13331 · Updated 1 Jan<!--/r:status--></p>
 
   <figure class="shot shot-hero">
     <picture>
@@ -112,7 +112,7 @@
       </picture>
     </figure>
     <h2>Edit</h2>
-    <p>Arrows, boxes, highlights, text and step numbers. Quick redact finds keys, card numbers and names, and redaction removes pixels, not just hides them.</p>
+    <p>Arrows, boxes, highlights, text and step numbers. Redact removes the pixels you cover. Quick redact can miss private text, so check before sharing.</p>
   </article>
 
   <article class="tile">
@@ -155,31 +155,31 @@
 </figure>
 
 <section class="news wrap" id="new" aria-labelledby="new-title">
-  <h2 id="new-title" class="label">New in 26.1216</h2>
+  <h2 id="new-title" class="label">New in 27.101</h2>
   <ul>
-    <li><h3>Your usual capture</h3><p>Put your favorite action on the main button. Open its arrow to try another capture or set a delay.</p></li>
-    <li><h3>Filmstrip</h3><p>Move through History with the arrow keys. Press Space for a larger preview.</p></li>
-    <li><h3>Albums</h3><p>Arrange images, add captions and share the whole set with one link.</p></li>
-    <li><h3>More destinations</h3><p>Send files to Dropbox, Google Drive or Google Cloud Storage. Share public links with Imgur, Catbox, Litterbox or Uguu.</p></li>
-    <li><h3>Offline text recognition</h3><p>PaddleOCR comes with put.gd. Copy text from the screen without downloading a model.</p></li>
-    <li><h3>Links ready to paste</h3><p>Choose plain links, Markdown or HTML in Save &amp; share.</p></li>
+    <li><h3>Keep a picture in view</h3><p>Choose Pin to screen to keep a reference above other windows. Drag it to move it or scroll to zoom.</p></li>
+    <li><h3>Pick a color</h3><p>Click a color on your screen to copy it as hex, RGB or HSL.</p></li>
+    <li><h3>Measure on screen</h3><p>Drag the Pixel ruler across an area and press Enter to copy its width and height.</p></li>
+    <li><h3>Combine pictures</h3><p>Paste a picture into the editor, then move it or resize it to fit your screenshot.</p></li>
+    <li><h3>Point out a detail</h3><p>Add a speech bubble or use the magnifier to make small print easier to read.</p></li>
+    <li><h3>Recover a recording</h3><p>If put.gd quits unexpectedly, look in History under Manage for the original recording, without your edits.</p></li>
   </ul>
-  <p class="news-more"><a href="https://app.put.gd/userguide/whats-new.html">Everything new in 26.1216</a></p>
+  <p class="news-more"><a href="https://app.put.gd/userguide/whats-new.html">Everything new in 27.101, and what to know before you update</a></p>
 </section>
 
 <section class="works wrap" aria-labelledby="works-title">
   <h2 id="works-title" class="label">Works with</h2>
   <ul>
-    <li>GNOME 50 on Wayland, KDE Plasma on Wayland or X11</li>
+    <li>GNOME 50 and 51 on Wayland, KDE Plasma on Wayland or X11</li>
     <li>Cinnamon on X11</li>
-    <li>Budgie on Wayland, Hyprland</li>
+    <li>Budgie on Wayland or X11, Hyprland</li>
     <li><a href="https://github.com/putgd/put.gd-desktop/blob/main/docs/cli.md">CLI</a> and <a href="https://github.com/putgd/put.gd-desktop/blob/main/docs/mcp.md">MCP</a> for scripts</li>
   </ul>
 </section>
 
 <section class="install wrap" id="install" aria-labelledby="install-title">
   <h2 id="install-title">Install</h2>
-  <p class="install-line"><!--r:channel-->Nightly builds only for now. This is <a href="https://github.com/putgd/put.gd-desktop/releases/tag/v26.1102.3797-nightly">26.1102.3797</a>.<!--/r:channel--></p>
+  <p class="install-line"><!--r:channel-->Stable <a href="https://github.com/putgd/put.gd-desktop/releases/tag/v27.101.13331">27.101.13331</a>. Nightlies are on the <a href="https://github.com/putgd/put.gd-desktop/releases">releases page</a>.<!--/r:channel--></p>
   <div class="install-command">
     <div class="cmd"><code>curl -fsSL https://app.put.gd/install | sh</code><button type="button" class="copy" aria-label="Copy install command">Copy</button></div>
     <div class="install-options">
@@ -207,51 +207,52 @@
     </fieldset>
 
     <div class="pkg" data-os="appimage">
-      <p class="file"><!--r:file:.AppImage-->putgd-26.1102.3797-nightly-x86_64.AppImage<!--/r:file:.AppImage--></p>
-      <p class="meta"><!--r:size:.AppImage-->153.8 MB · x86_64<!--/r:size:.AppImage--> · Any distribution with glibc 2.39 or newer.</p>
-      <p class="get"><a class="btn btn-primary" href="https://app.put.gd/dl/nightly/appimage">Download</a><a class="btn-quiet" href="https://app.put.gd/dl/nightly/checksums">SHA256SUMS</a></p>
+      <p class="file"><!--r:file:.AppImage-->putgd-27.101.13331-x86_64.AppImage<!--/r:file:.AppImage--></p>
+      <p class="meta"><!--r:size:.AppImage-->210.8 MB · x86_64<!--/r:size:.AppImage--> · Requires glibc 2.39 or newer.</p>
+      <p class="get"><a class="btn btn-primary" href="https://app.put.gd/dl/stable/appimage">Download</a><a class="btn-quiet" href="https://app.put.gd/dl/stable/checksums">SHA256SUMS</a></p>
       <div class="cmd"><code>chmod +x putgd-*.AppImage &amp;&amp; ./putgd-*.AppImage</code><button type="button" class="copy">Copy</button></div>
+      <p class="hint">On GNOME, start put.gd and log out and back in once when it asks.</p>
     </div>
     <div class="pkg" data-os="ubuntu24.04">
-      <p class="file"><!--r:file:ubuntu24.04-->putgd-26.1102.3797-nightly-ubuntu24.04-x86_64.deb<!--/r:file:ubuntu24.04--></p>
-      <p class="meta"><!--r:size:ubuntu24.04-->132.9 MB · x86_64<!--/r:size:ubuntu24.04--> · Ubuntu 24.04 and Linux Mint 22</p>
-      <p class="get"><a class="btn btn-primary" href="https://app.put.gd/dl/nightly/ubuntu24.04">Download</a><a class="btn-quiet" href="https://app.put.gd/dl/nightly/checksums">SHA256SUMS</a></p>
+      <p class="file"><!--r:file:ubuntu24.04-->putgd-27.101.13331-ubuntu24.04-x86_64.deb<!--/r:file:ubuntu24.04--></p>
+      <p class="meta"><!--r:size:ubuntu24.04-->169.1 MB · x86_64<!--/r:size:ubuntu24.04--> · Ubuntu 24.04 and Linux Mint 22</p>
+      <p class="get"><a class="btn btn-primary" href="https://app.put.gd/dl/stable/ubuntu24.04">Download</a><a class="btn-quiet" href="https://app.put.gd/dl/stable/checksums">SHA256SUMS</a></p>
       <div class="cmd"><code>sudo apt install ./putgd-*.deb</code><button type="button" class="copy">Copy</button></div>
     </div>
     <div class="pkg" data-os="ubuntu26.04">
-      <p class="file"><!--r:file:ubuntu26.04-->putgd-26.1102.3797-nightly-ubuntu26.04-x86_64.deb<!--/r:file:ubuntu26.04--></p>
-      <p class="meta"><!--r:size:ubuntu26.04-->133.3 MB · x86_64<!--/r:size:ubuntu26.04--> · Ubuntu and Kubuntu 26.04</p>
-      <p class="get"><a class="btn btn-primary" href="https://app.put.gd/dl/nightly/ubuntu26.04">Download</a><a class="btn-quiet" href="https://app.put.gd/dl/nightly/checksums">SHA256SUMS</a></p>
+      <p class="file"><!--r:file:ubuntu26.04-->putgd-27.101.13331-ubuntu26.04-x86_64.deb<!--/r:file:ubuntu26.04--></p>
+      <p class="meta"><!--r:size:ubuntu26.04-->159.0 MB · x86_64<!--/r:size:ubuntu26.04--> · Ubuntu and Kubuntu 26.04</p>
+      <p class="get"><a class="btn btn-primary" href="https://app.put.gd/dl/stable/ubuntu26.04">Download</a><a class="btn-quiet" href="https://app.put.gd/dl/stable/checksums">SHA256SUMS</a></p>
       <div class="cmd"><code>sudo apt install ./putgd-*.deb</code><button type="button" class="copy">Copy</button></div>
-      <p class="hint">On GNOME, log out and back in, then run <code>gnome-extensions enable putgd@put.gd</code> once.</p>
+      <p class="hint">On GNOME, start put.gd and log out and back in once when it asks.</p>
     </div>
     <div class="pkg" data-os="debian13">
-      <p class="file"><!--r:file:debian13-->putgd-26.1102.3797-nightly-debian13-x86_64.deb<!--/r:file:debian13--></p>
-      <p class="meta"><!--r:size:debian13-->132.7 MB · x86_64<!--/r:size:debian13--> · Debian 13 and Hannah Montana Linux v26</p>
-      <p class="get"><a class="btn btn-primary" href="https://app.put.gd/dl/nightly/debian13">Download</a><a class="btn-quiet" href="https://app.put.gd/dl/nightly/checksums">SHA256SUMS</a></p>
+      <p class="file"><!--r:file:debian13-->putgd-27.101.13331-debian13-x86_64.deb<!--/r:file:debian13--></p>
+      <p class="meta"><!--r:size:debian13-->158.0 MB · x86_64<!--/r:size:debian13--> · Debian 13 and Hannah Montana Linux v26</p>
+      <p class="get"><a class="btn btn-primary" href="https://app.put.gd/dl/stable/debian13">Download</a><a class="btn-quiet" href="https://app.put.gd/dl/stable/checksums">SHA256SUMS</a></p>
       <div class="cmd"><code>sudo apt install ./putgd-*.deb</code><button type="button" class="copy">Copy</button></div>
-      <p class="hint">On GNOME, log out and back in, then run <code>gnome-extensions enable putgd@put.gd</code> once.</p>
+      <p class="hint">On GNOME, start put.gd and log out and back in once when it asks.</p>
     </div>
     <div class="pkg" data-os="fedora44">
-      <p class="file"><!--r:file:fedora44-->putgd-26.1102.3797-nightly-fedora44-x86_64.rpm<!--/r:file:fedora44--></p>
-      <p class="meta"><!--r:size:fedora44-->109.9 MB · x86_64<!--/r:size:fedora44--> · Fedora 44</p>
-      <p class="get"><a class="btn btn-primary" href="https://app.put.gd/dl/nightly/fedora44">Download</a><a class="btn-quiet" href="https://app.put.gd/dl/nightly/checksums">SHA256SUMS</a></p>
+      <p class="file"><!--r:file:fedora44-->putgd-27.101.13331-fedora44-x86_64.rpm<!--/r:file:fedora44--></p>
+      <p class="meta"><!--r:size:fedora44-->132.9 MB · x86_64<!--/r:size:fedora44--> · Fedora 44</p>
+      <p class="get"><a class="btn btn-primary" href="https://app.put.gd/dl/stable/fedora44">Download</a><a class="btn-quiet" href="https://app.put.gd/dl/stable/checksums">SHA256SUMS</a></p>
       <div class="cmd"><code>sudo dnf install ./putgd-*.rpm</code><button type="button" class="copy">Copy</button></div>
-      <p class="hint">On GNOME, log out and back in, then run <code>gnome-extensions enable putgd@put.gd</code> once.</p>
+      <p class="hint">On GNOME, start put.gd and log out and back in once when it asks.</p>
     </div>
     <div class="pkg" data-os="fedora45">
-      <p class="file"><!--r:file:fedora45-->putgd-26.1102.3797-nightly-fedora45-x86_64.rpm<!--/r:file:fedora45--></p>
-      <p class="meta"><!--r:size:fedora45-->109.9 MB · x86_64<!--/r:size:fedora45--> · Fedora 45</p>
-      <p class="get"><a class="btn btn-primary" href="https://app.put.gd/dl/nightly/fedora45">Download</a><a class="btn-quiet" href="https://app.put.gd/dl/nightly/checksums">SHA256SUMS</a></p>
+      <p class="file"><!--r:file:fedora45-->putgd-27.101.13331-fedora45-x86_64.rpm<!--/r:file:fedora45--></p>
+      <p class="meta"><!--r:size:fedora45-->132.9 MB · x86_64<!--/r:size:fedora45--> · Fedora 45</p>
+      <p class="get"><a class="btn btn-primary" href="https://app.put.gd/dl/stable/fedora45">Download</a><a class="btn-quiet" href="https://app.put.gd/dl/stable/checksums">SHA256SUMS</a></p>
       <div class="cmd"><code>sudo dnf install ./putgd-*.rpm</code><button type="button" class="copy">Copy</button></div>
-      <p class="hint">On GNOME, log out and back in, then run <code>gnome-extensions enable putgd@put.gd</code> once.</p>
+      <p class="hint">On GNOME, start put.gd and log out and back in once when it asks.</p>
     </div>
     <div class="pkg" data-os="archlinux">
-      <p class="file"><!--r:file:archlinux-->putgd-26.1108.4139-nightly-archlinux-x86_64.pkg.tar.zst<!--/r:file:archlinux--></p>
-      <p class="meta"><!--r:size:archlinux-->123.3 MB · x86_64<!--/r:size:archlinux--> · Arch Linux and Arch-based distributions</p>
-      <p class="get"><a class="btn btn-primary" href="https://app.put.gd/dl/nightly/archlinux">Download</a><a class="btn-quiet" href="https://app.put.gd/dl/nightly/checksums">SHA256SUMS</a></p>
+      <p class="file"><!--r:file:archlinux-->putgd-27.101.13331-archlinux-x86_64.pkg.tar.zst<!--/r:file:archlinux--></p>
+      <p class="meta"><!--r:size:archlinux-->154.0 MB · x86_64<!--/r:size:archlinux--> · Arch Linux and Arch-based distributions</p>
+      <p class="get"><a class="btn btn-primary" href="https://app.put.gd/dl/stable/archlinux">Download</a><a class="btn-quiet" href="https://app.put.gd/dl/stable/checksums">SHA256SUMS</a></p>
       <div class="cmd"><code>sudo pacman -U ./putgd-*.pkg.tar.zst</code><button type="button" class="copy">Copy</button></div>
-      <p class="hint">On GNOME, log out and back in, then run <code>gnome-extensions enable putgd@put.gd</code> once.</p>
+      <p class="hint">On GNOME, start put.gd and log out and back in once when it asks.</p>
     </div>
   </form>
 </section>
@@ -260,7 +261,7 @@
 
 <footer class="foot">
   <div class="wrap foot-row">
-    <p><!--r:version-->put.gd 26.1102.3797 nightly<!--/r:version--> · MIT</p>
+    <p><!--r:version-->put.gd 27.101.13331<!--/r:version--> · MIT</p>
     <nav aria-label="Footer">
       <a href="https://github.com/putgd/put.gd-desktop">GitHub</a>
       <a href="https://github.com/putgd/put.gd-desktop/releases">Releases</a>
@@ -271,7 +272,7 @@
       <a href="https://app.put.gd/terms">Terms of Service</a>
     </nav>
   </div>
-  <p class="wrap credits"><!--r:credits-->Screenshots: put.gd 26.1216.8709 on GNOME 50.0 (Wayland), Fedora Linux 44 (QEMU guest). Demo media: <a href="https://commons.wikimedia.org/wiki/File:Sintel_trailer-1080p.ogv">Sintel</a> © copyright Blender Foundation | durian.blender.org, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>; <a href="https://images.nasa.gov/">NASA photos</a> (public domain).<!--/r:credits--></p>
+  <p class="wrap credits"><!--r:credits-->Screenshots: put.gd 27.101.13331 on GNOME 50.6 (Wayland), Fedora Linux 44. Demo media: <a href="https://commons.wikimedia.org/wiki/File:Sintel_trailer-1080p.ogv">Sintel</a> © copyright Blender Foundation | durian.blender.org, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>; <a href="https://images.nasa.gov/">NASA photos</a> (public domain).<!--/r:credits--></p>
 </footer>
 </body>
 </html>

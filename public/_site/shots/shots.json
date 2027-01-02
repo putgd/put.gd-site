@@ -1,9 +1,9 @@
 {
   "shots": {
     "history": {
-      "commit": "add9e4bf13bf939bb4ac9e459903829c4d44a755",
-      "desktop": "GNOME 50.0 (Wayland), Fedora Linux 44 (QEMU guest)",
-      "version": "26.1216.8709",
+      "commit": "8d5cb4bf6742b4644ba65253d99169e339f80384",
+      "desktop": "GNOME 50.6 (Wayland), Fedora Linux 44",
+      "version": "27.101.13331",
       "sizes": {
         "dark-desktop": {
           "1x": [
@@ -27,10 +27,91 @@
         }
       }
     },
+    "color-picker": {
+      "commit": "8d5cb4bf6742b4644ba65253d99169e339f80384",
+      "desktop": "GNOME 50.6 (Wayland), Fedora Linux 44",
+      "version": "27.101.13331",
+      "sizes": {
+        "dark-desktop": {
+          "1x": [
+            1024,
+            750
+          ],
+          "2x": [
+            2048,
+            1500
+          ]
+        },
+        "light-desktop": {
+          "1x": [
+            1024,
+            750
+          ],
+          "2x": [
+            2048,
+            1500
+          ]
+        }
+      }
+    },
+    "pixel-ruler": {
+      "commit": "8d5cb4bf6742b4644ba65253d99169e339f80384",
+      "desktop": "GNOME 50.6 (Wayland), Fedora Linux 44",
+      "version": "27.101.13331",
+      "sizes": {
+        "dark-desktop": {
+          "1x": [
+            975,
+            1021
+          ],
+          "2x": [
+            1950,
+            2042
+          ]
+        },
+        "light-desktop": {
+          "1x": [
+            975,
+            1021
+          ],
+          "2x": [
+            1950,
+            2042
+          ]
+        }
+      }
+    },
+    "pin": {
+      "commit": "8d5cb4bf6742b4644ba65253d99169e339f80384",
+      "desktop": "GNOME 50.6 (Wayland), Fedora Linux 44",
+      "version": "27.101.13331",
+      "sizes": {
+        "dark-desktop": {
+          "1x": [
+            1488,
+            928
+          ],
+          "2x": [
+            2976,
+            1856
+          ]
+        },
+        "light-desktop": {
+          "1x": [
+            1488,
+            928
+          ],
+          "2x": [
+            2976,
+            1856
+          ]
+        }
+      }
+    },
     "capture": {
-      "commit": "add9e4bf13bf939bb4ac9e459903829c4d44a755",
-      "desktop": "GNOME 50.0 (Wayland), Fedora Linux 44 (QEMU guest)",
-      "version": "26.1216.8709",
+      "commit": "8d5cb4bf6742b4644ba65253d99169e339f80384",
+      "desktop": "GNOME 50.6 (Wayland), Fedora Linux 44",
+      "version": "27.101.13331",
       "sizes": {
         "dark-desktop": {
           "1x": [
@@ -55,9 +136,9 @@
       }
     },
     "edit": {
-      "commit": "add9e4bf13bf939bb4ac9e459903829c4d44a755",
-      "desktop": "GNOME 50.0 (Wayland), Fedora Linux 44 (QEMU guest)",
-      "version": "26.1216.8709",
+      "commit": "8d5cb4bf6742b4644ba65253d99169e339f80384",
+      "desktop": "GNOME 50.6 (Wayland), Fedora Linux 44",
+      "version": "27.101.13331",
       "sizes": {
         "dark-desktop": {
           "1x": [
@@ -82,9 +163,9 @@
       }
     },
     "record": {
-      "commit": "add9e4bf13bf939bb4ac9e459903829c4d44a755",
-      "desktop": "GNOME 50.0 (Wayland), Fedora Linux 44 (QEMU guest)",
-      "version": "26.1216.8709",
+      "commit": "8d5cb4bf6742b4644ba65253d99169e339f80384",
+      "desktop": "GNOME 50.6 (Wayland), Fedora Linux 44",
+      "version": "27.101.13331",
       "sizes": {
         "dark-desktop": {
           "1x": [
@@ -109,9 +190,9 @@
       }
     },
     "storage": {
-      "commit": "add9e4bf13bf939bb4ac9e459903829c4d44a755",
-      "desktop": "GNOME 50.0 (Wayland), Fedora Linux 44 (QEMU guest)",
-      "version": "26.1216.8709",
+      "commit": "8d5cb4bf6742b4644ba65253d99169e339f80384",
+      "desktop": "GNOME 50.6 (Wayland), Fedora Linux 44",
+      "version": "27.101.13331",
       "sizes": {
         "dark-desktop": {
           "1x": [
@@ -136,9 +217,9 @@
       }
     },
     "settings": {
-      "commit": "add9e4bf13bf939bb4ac9e459903829c4d44a755",
-      "desktop": "GNOME 50.0 (Wayland), Fedora Linux 44 (QEMU guest)",
-      "version": "26.1216.8709",
+      "commit": "8d5cb4bf6742b4644ba65253d99169e339f80384",
+      "desktop": "GNOME 50.6 (Wayland), Fedora Linux 44",
+      "version": "27.101.13331",
       "sizes": {
         "dark-desktop": {
           "1x": [
@@ -163,9 +244,9 @@
       }
     },
     "general": {
-      "commit": "add9e4bf13bf939bb4ac9e459903829c4d44a755",
-      "desktop": "GNOME 50.0 (Wayland), Fedora Linux 44 (QEMU guest)",
-      "version": "26.1216.8709",
+      "commit": "8d5cb4bf6742b4644ba65253d99169e339f80384",
+      "desktop": "GNOME 50.6 (Wayland), Fedora Linux 44",
+      "version": "27.101.13331",
       "sizes": {
         "dark-desktop": {
           "1x": [
@@ -190,9 +271,9 @@
       }
     },
     "capture-settings": {
-      "commit": "add9e4bf13bf939bb4ac9e459903829c4d44a755",
-      "desktop": "GNOME 50.0 (Wayland), Fedora Linux 44 (QEMU guest)",
-      "version": "26.1216.8709",
+      "commit": "8d5cb4bf6742b4644ba65253d99169e339f80384",
+      "desktop": "GNOME 50.6 (Wayland), Fedora Linux 44",
+      "version": "27.101.13331",
       "sizes": {
         "dark-desktop": {
           "1x": [
@@ -217,9 +298,9 @@
       }
     },
     "advanced": {
-      "commit": "add9e4bf13bf939bb4ac9e459903829c4d44a755",
-      "desktop": "GNOME 50.0 (Wayland), Fedora Linux 44 (QEMU guest)",
-      "version": "26.1216.8709",
+      "commit": "8d5cb4bf6742b4644ba65253d99169e339f80384",
+      "desktop": "GNOME 50.6 (Wayland), Fedora Linux 44",
+      "version": "27.101.13331",
       "sizes": {
         "dark-desktop": {
           "1x": [
@@ -244,9 +325,9 @@
       }
     },
     "updates": {
-      "commit": "add9e4bf13bf939bb4ac9e459903829c4d44a755",
-      "desktop": "GNOME 50.0 (Wayland), Fedora Linux 44 (QEMU guest)",
-      "version": "26.1216.8709",
+      "commit": "8d5cb4bf6742b4644ba65253d99169e339f80384",
+      "desktop": "GNOME 50.6 (Wayland), Fedora Linux 44",
+      "version": "27.101.13331",
       "sizes": {
         "dark-desktop": {
           "1x": [
@@ -271,9 +352,9 @@
       }
     },
     "proton": {
-      "commit": "add9e4bf13bf939bb4ac9e459903829c4d44a755",
-      "desktop": "GNOME 50.0 (Wayland), Fedora Linux 44 (QEMU guest)",
-      "version": "26.1216.8709",
+      "commit": "8d5cb4bf6742b4644ba65253d99169e339f80384",
+      "desktop": "GNOME 50.6 (Wayland), Fedora Linux 44",
+      "version": "27.101.13331",
       "sizes": {
         "dark-desktop": {
           "1x": [
@@ -298,9 +379,9 @@
       }
     },
     "b2": {
-      "commit": "add9e4bf13bf939bb4ac9e459903829c4d44a755",
-      "desktop": "GNOME 50.0 (Wayland), Fedora Linux 44 (QEMU guest)",
-      "version": "26.1216.8709",
+      "commit": "8d5cb4bf6742b4644ba65253d99169e339f80384",
+      "desktop": "GNOME 50.6 (Wayland), Fedora Linux 44",
+      "version": "27.101.13331",
       "sizes": {
         "dark-desktop": {
           "1x": [
@@ -325,9 +406,9 @@
       }
     },
     "desktop": {
-      "commit": "add9e4bf13bf939bb4ac9e459903829c4d44a755",
-      "desktop": "GNOME 50.0 (Wayland), Fedora Linux 44 (QEMU guest)",
-      "version": "26.1216.8709",
+      "commit": "8d5cb4bf6742b4644ba65253d99169e339f80384",
+      "desktop": "GNOME 50.6 (Wayland), Fedora Linux 44",
+      "version": "27.101.13331",
       "sizes": {
         "dark-desktop": {
           "1x": [
@@ -352,9 +433,9 @@
       }
     },
     "file-manager": {
-      "commit": "add9e4bf13bf939bb4ac9e459903829c4d44a755",
-      "desktop": "GNOME 50.0 (Wayland), Fedora Linux 44 (QEMU guest)",
-      "version": "26.1216.8709",
+      "commit": "8d5cb4bf6742b4644ba65253d99169e339f80384",
+      "desktop": "GNOME 50.6 (Wayland), Fedora Linux 44",
+      "version": "27.101.13331",
       "sizes": {
         "dark-desktop": {
           "1x": [
@@ -379,36 +460,36 @@
       }
     },
     "tray": {
-      "commit": "add9e4bf13bf939bb4ac9e459903829c4d44a755",
-      "desktop": "GNOME 50.0 (Wayland), Fedora Linux 44 (QEMU guest)",
-      "version": "26.1216.8709",
+      "commit": "8d5cb4bf6742b4644ba65253d99169e339f80384",
+      "desktop": "GNOME 50.6 (Wayland), Fedora Linux 44",
+      "version": "27.101.13331",
       "sizes": {
         "dark-desktop": {
           "1x": [
-            270,
-            603
+            257,
+            590
           ],
           "2x": [
-            540,
-            1206
+            514,
+            1180
           ]
         },
         "light-desktop": {
           "1x": [
-            270,
-            603
+            257,
+            590
           ],
           "2x": [
-            540,
-            1206
+            514,
+            1180
           ]
         }
       }
     },
     "gallery": {
-      "commit": "add9e4bf13bf939bb4ac9e459903829c4d44a755",
-      "desktop": "GNOME 50.0 (Wayland), Fedora Linux 44 (QEMU guest)",
-      "version": "26.1216.8709",
+      "commit": "8d5cb4bf6742b4644ba65253d99169e339f80384",
+      "desktop": "GNOME 50.6 (Wayland), Fedora Linux 44",
+      "version": "27.101.13331",
       "sizes": {
         "dark-desktop": {
           "1x": [
@@ -433,9 +514,9 @@
       }
     },
     "save-share": {
-      "commit": "add9e4bf13bf939bb4ac9e459903829c4d44a755",
-      "desktop": "GNOME 50.0 (Wayland), Fedora Linux 44 (QEMU guest)",
-      "version": "26.1216.8709",
+      "commit": "8d5cb4bf6742b4644ba65253d99169e339f80384",
+      "desktop": "GNOME 50.6 (Wayland), Fedora Linux 44",
+      "version": "27.101.13331",
       "sizes": {
         "dark-desktop": {
           "1x": [
@@ -460,9 +541,9 @@
       }
     },
     "encrypted": {
-      "commit": "add9e4bf13bf939bb4ac9e459903829c4d44a755",
-      "desktop": "GNOME 50.0 (Wayland), Fedora Linux 44 (QEMU guest)",
-      "version": "26.1216.8709",
+      "commit": "8d5cb4bf6742b4644ba65253d99169e339f80384",
+      "desktop": "GNOME 50.6 (Wayland), Fedora Linux 44",
+      "version": "27.101.13331",
       "sizes": {
         "dark-desktop": {
           "1x": [
@@ -487,9 +568,9 @@
       }
     },
     "text-settings": {
-      "commit": "add9e4bf13bf939bb4ac9e459903829c4d44a755",
-      "desktop": "GNOME 50.0 (Wayland), Fedora Linux 44 (QEMU guest)",
-      "version": "26.1216.8709",
+      "commit": "8d5cb4bf6742b4644ba65253d99169e339f80384",
+      "desktop": "GNOME 50.6 (Wayland), Fedora Linux 44",
+      "version": "27.101.13331",
       "sizes": {
         "dark-desktop": {
           "1x": [
@@ -514,9 +595,9 @@
       }
     },
     "custom": {
-      "commit": "add9e4bf13bf939bb4ac9e459903829c4d44a755",
-      "desktop": "GNOME 50.0 (Wayland), Fedora Linux 44 (QEMU guest)",
-      "version": "26.1216.8709",
+      "commit": "8d5cb4bf6742b4644ba65253d99169e339f80384",
+      "desktop": "GNOME 50.6 (Wayland), Fedora Linux 44",
+      "version": "27.101.13331",
       "sizes": {
         "dark-desktop": {
           "1x": [
@@ -541,9 +622,9 @@
       }
     },
     "r2": {
-      "commit": "add9e4bf13bf939bb4ac9e459903829c4d44a755",
-      "desktop": "GNOME 50.0 (Wayland), Fedora Linux 44 (QEMU guest)",
-      "version": "26.1216.8709",
+      "commit": "8d5cb4bf6742b4644ba65253d99169e339f80384",
+      "desktop": "GNOME 50.6 (Wayland), Fedora Linux 44",
+      "version": "27.101.13331",
       "sizes": {
         "dark-desktop": {
           "1x": [
@@ -568,9 +649,9 @@
       }
     },
     "error-log": {
-      "commit": "add9e4bf13bf939bb4ac9e459903829c4d44a755",
-      "desktop": "GNOME 50.0 (Wayland), Fedora Linux 44 (QEMU guest)",
-      "version": "26.1216.8709",
+      "commit": "8d5cb4bf6742b4644ba65253d99169e339f80384",
+      "desktop": "GNOME 50.6 (Wayland), Fedora Linux 44",
+      "version": "27.101.13331",
       "sizes": {
         "dark-desktop": {
           "1x": [
@@ -595,9 +676,9 @@
       }
     },
     "nextcloud": {
-      "commit": "add9e4bf13bf939bb4ac9e459903829c4d44a755",
-      "desktop": "GNOME 50.0 (Wayland), Fedora Linux 44 (QEMU guest)",
-      "version": "26.1216.8709",
+      "commit": "8d5cb4bf6742b4644ba65253d99169e339f80384",
+      "desktop": "GNOME 50.6 (Wayland), Fedora Linux 44",
+      "version": "27.101.13331",
       "sizes": {
         "dark-desktop": {
           "1x": [
@@ -622,9 +703,9 @@
       }
     },
     "sftp": {
-      "commit": "add9e4bf13bf939bb4ac9e459903829c4d44a755",
-      "desktop": "GNOME 50.0 (Wayland), Fedora Linux 44 (QEMU guest)",
-      "version": "26.1216.8709",
+      "commit": "8d5cb4bf6742b4644ba65253d99169e339f80384",
+      "desktop": "GNOME 50.6 (Wayland), Fedora Linux 44",
+      "version": "27.101.13331",
       "sizes": {
         "dark-desktop": {
           "1x": [
@@ -649,9 +730,9 @@
       }
     },
     "sensitive": {
-      "commit": "add9e4bf13bf939bb4ac9e459903829c4d44a755",
-      "desktop": "GNOME 50.0 (Wayland), Fedora Linux 44 (QEMU guest)",
-      "version": "26.1216.8709",
+      "commit": "8d5cb4bf6742b4644ba65253d99169e339f80384",
+      "desktop": "GNOME 50.6 (Wayland), Fedora Linux 44",
+      "version": "27.101.13331",
       "sizes": {
         "dark-desktop": {
           "1x": [
@@ -676,9 +757,9 @@
       }
     },
     "style": {
-      "commit": "add9e4bf13bf939bb4ac9e459903829c4d44a755",
-      "desktop": "GNOME 50.0 (Wayland), Fedora Linux 44 (QEMU guest)",
-      "version": "26.1216.8709",
+      "commit": "8d5cb4bf6742b4644ba65253d99169e339f80384",
+      "desktop": "GNOME 50.6 (Wayland), Fedora Linux 44",
+      "version": "27.101.13331",
       "sizes": {
         "dark-desktop": {
           "1x": [
@@ -703,9 +784,9 @@
       }
     },
     "about": {
-      "commit": "add9e4bf13bf939bb4ac9e459903829c4d44a755",
-      "desktop": "GNOME 50.0 (Wayland), Fedora Linux 44 (QEMU guest)",
-      "version": "26.1216.8709",
+      "commit": "8d5cb4bf6742b4644ba65253d99169e339f80384",
+      "desktop": "GNOME 50.6 (Wayland), Fedora Linux 44",
+      "version": "27.101.13331",
       "sizes": {
         "dark-desktop": {
           "1x": [
@@ -730,9 +811,9 @@
       }
     },
     "record-bar": {
-      "commit": "add9e4bf13bf939bb4ac9e459903829c4d44a755",
-      "desktop": "GNOME 50.0 (Wayland), Fedora Linux 44 (QEMU guest)",
-      "version": "26.1216.8709",
+      "commit": "8d5cb4bf6742b4644ba65253d99169e339f80384",
+      "desktop": "GNOME 50.6 (Wayland), Fedora Linux 44",
+      "version": "27.101.13331",
       "sizes": {
         "dark-desktop": {
           "1x": [
@@ -757,36 +838,36 @@
       }
     },
     "album": {
-      "commit": "add9e4bf13bf939bb4ac9e459903829c4d44a755",
-      "desktop": "GNOME 50.0 (Wayland), Fedora Linux 44 (QEMU guest)",
-      "version": "26.1216.8709",
+      "commit": "8d5cb4bf6742b4644ba65253d99169e339f80384",
+      "desktop": "GNOME 50.6 (Wayland), Fedora Linux 44",
+      "version": "27.101.13331",
       "sizes": {
         "dark-desktop": {
           "1x": [
-            808,
-            688
+            761,
+            535
           ],
           "2x": [
-            1616,
-            1376
+            1522,
+            1070
           ]
         },
         "light-desktop": {
           "1x": [
-            808,
-            688
+            761,
+            535
           ],
           "2x": [
-            1616,
-            1376
+            1522,
+            1070
           ]
         }
       }
     },
     "didnt-start": {
-      "commit": "add9e4bf13bf939bb4ac9e459903829c4d44a755",
-      "desktop": "GNOME 50.0 (Wayland), Fedora Linux 44 (QEMU guest)",
-      "version": "26.1216.8709",
+      "commit": "8d5cb4bf6742b4644ba65253d99169e339f80384",
+      "desktop": "GNOME 50.6 (Wayland), Fedora Linux 44",
+      "version": "27.101.13331",
       "sizes": {
         "dark-desktop": {
           "1x": [
@@ -811,9 +892,9 @@
       }
     },
     "imgur": {
-      "commit": "add9e4bf13bf939bb4ac9e459903829c4d44a755",
-      "desktop": "GNOME 50.0 (Wayland), Fedora Linux 44 (QEMU guest)",
-      "version": "26.1216.8709",
+      "commit": "8d5cb4bf6742b4644ba65253d99169e339f80384",
+      "desktop": "GNOME 50.6 (Wayland), Fedora Linux 44",
+      "version": "27.101.13331",
       "sizes": {
         "dark-desktop": {
           "1x": [
@@ -838,9 +919,9 @@
       }
     },
     "imgur-other": {
-      "commit": "add9e4bf13bf939bb4ac9e459903829c4d44a755",
-      "desktop": "GNOME 50.0 (Wayland), Fedora Linux 44 (QEMU guest)",
-      "version": "26.1216.8709",
+      "commit": "8d5cb4bf6742b4644ba65253d99169e339f80384",
+      "desktop": "GNOME 50.6 (Wayland), Fedora Linux 44",
+      "version": "27.101.13331",
       "sizes": {
         "dark-desktop": {
           "1x": [
@@ -865,9 +946,9 @@
       }
     },
     "catbox": {
-      "commit": "add9e4bf13bf939bb4ac9e459903829c4d44a755",
-      "desktop": "GNOME 50.0 (Wayland), Fedora Linux 44 (QEMU guest)",
-      "version": "26.1216.8709",
+      "commit": "8d5cb4bf6742b4644ba65253d99169e339f80384",
+      "desktop": "GNOME 50.6 (Wayland), Fedora Linux 44",
+      "version": "27.101.13331",
       "sizes": {
         "dark-desktop": {
           "1x": [
@@ -892,9 +973,9 @@
       }
     },
     "litterbox": {
-      "commit": "add9e4bf13bf939bb4ac9e459903829c4d44a755",
-      "desktop": "GNOME 50.0 (Wayland), Fedora Linux 44 (QEMU guest)",
-      "version": "26.1216.8709",
+      "commit": "8d5cb4bf6742b4644ba65253d99169e339f80384",
+      "desktop": "GNOME 50.6 (Wayland), Fedora Linux 44",
+      "version": "27.101.13331",
       "sizes": {
         "dark-desktop": {
           "1x": [
@@ -919,9 +1000,9 @@
       }
     },
     "uguu": {
-      "commit": "add9e4bf13bf939bb4ac9e459903829c4d44a755",
-      "desktop": "GNOME 50.0 (Wayland), Fedora Linux 44 (QEMU guest)",
-      "version": "26.1216.8709",
+      "commit": "8d5cb4bf6742b4644ba65253d99169e339f80384",
+      "desktop": "GNOME 50.6 (Wayland), Fedora Linux 44",
+      "version": "27.101.13331",
       "sizes": {
         "dark-desktop": {
           "1x": [
@@ -946,9 +1027,9 @@
       }
     },
     "gcs": {
-      "commit": "add9e4bf13bf939bb4ac9e459903829c4d44a755",
-      "desktop": "GNOME 50.0 (Wayland), Fedora Linux 44 (QEMU guest)",
-      "version": "26.1216.8709",
+      "commit": "8d5cb4bf6742b4644ba65253d99169e339f80384",
+      "desktop": "GNOME 50.6 (Wayland), Fedora Linux 44",
+      "version": "27.101.13331",
       "sizes": {
         "dark-desktop": {
           "1x": [
@@ -973,9 +1054,9 @@
       }
     },
     "gdrive": {
-      "commit": "add9e4bf13bf939bb4ac9e459903829c4d44a755",
-      "desktop": "GNOME 50.0 (Wayland), Fedora Linux 44 (QEMU guest)",
-      "version": "26.1216.8709",
+      "commit": "8d5cb4bf6742b4644ba65253d99169e339f80384",
+      "desktop": "GNOME 50.6 (Wayland), Fedora Linux 44",
+      "version": "27.101.13331",
       "sizes": {
         "dark-desktop": {
           "1x": [
@@ -1000,9 +1081,9 @@
       }
     },
     "dropbox": {
-      "commit": "add9e4bf13bf939bb4ac9e459903829c4d44a755",
-      "desktop": "GNOME 50.0 (Wayland), Fedora Linux 44 (QEMU guest)",
-      "version": "26.1216.8709",
+      "commit": "8d5cb4bf6742b4644ba65253d99169e339f80384",
+      "desktop": "GNOME 50.6 (Wayland), Fedora Linux 44",
+      "version": "27.101.13331",
       "sizes": {
         "dark-desktop": {
           "1x": [
@@ -1027,9 +1108,9 @@
       }
     },
     "filmstrip": {
-      "commit": "add9e4bf13bf939bb4ac9e459903829c4d44a755",
-      "desktop": "GNOME 50.0 (Wayland), Fedora Linux 44 (QEMU guest)",
-      "version": "26.1216.8709",
+      "commit": "8d5cb4bf6742b4644ba65253d99169e339f80384",
+      "desktop": "GNOME 50.6 (Wayland), Fedora Linux 44",
+      "version": "27.101.13331",
       "sizes": {
         "dark-desktop": {
           "1x": [
@@ -1054,9 +1135,9 @@
       }
     },
     "capture-menu": {
-      "commit": "add9e4bf13bf939bb4ac9e459903829c4d44a755",
-      "desktop": "GNOME 50.0 (Wayland), Fedora Linux 44 (QEMU guest)",
-      "version": "26.1216.8709",
+      "commit": "8d5cb4bf6742b4644ba65253d99169e339f80384",
+      "desktop": "GNOME 50.6 (Wayland), Fedora Linux 44",
+      "version": "27.101.13331",
       "sizes": {
         "dark-desktop": {
           "1x": [

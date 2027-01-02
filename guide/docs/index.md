@@ -36,6 +36,10 @@ To install the AppImage without a password, run this instead. put.gd goes to `~/
 curl -fsSL https://app.put.gd/install | sh -s -- --appimage
 ```
 
+## NixOS
+
+On x86_64 NixOS, use the [Nix flake or AppImage setup instructions](https://github.com/putgd/put.gd-desktop/blob/v27.101.13331/docs/user/user-guide.md#install-on-nixos). For this stable release, use `v27.101.13331` in place of `main`. Nix handles updates for the flake. Choose the AppImage to update from put.gd.
+
 ## Stable or nightly
 
 The installer gives you the [stable release](whats-new.md) shown in this guide. A nightly build includes more recent changes and can look different.
@@ -120,11 +124,11 @@ If you'd rather not run the installer, each package comes as a stable release an
 
 ## Start put.gd
 
-After a package install, start put.gd from your applications menu or run `putgd`. Closing its window keeps it running in the tray. Click the tray icon to open History again.
+After a package install, start put.gd from your applications menu or run `putgd`. Closing its window keeps it running in the tray. Click the tray icon to open History again. Without a tray, open put.gd again from your applications menu.
 
 ## On GNOME, log out once
 
-On GNOME 50, put.gd captures through a GNOME Shell extension. put.gd sets it up itself, however you installed it.
+On GNOME 50 and 51, put.gd captures through a GNOME Shell extension. put.gd sets it up itself, however you installed it.
 
 1. Start put.gd.
 2. When it asks, log out and back in.

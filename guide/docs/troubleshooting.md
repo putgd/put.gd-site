@@ -62,7 +62,7 @@ The AppImage runs from a new temporary folder each time, so approve it at Hyprla
 
 ### The link was not copied
 
-Something else used the clipboard during the upload, so put.gd left it alone.
+If you copy something after starting an upload, put.gd leaves your newer copy alone. In the editor or recording review, copying before you click **Upload** still lets the link through.
 
 1. Open [History](history.md) and select the upload.
 2. Click **Copy link**.
@@ -193,7 +193,7 @@ A notification names the problem and the files.
 - **No local path:** network locations need the `gvfs-fuse` package.
 - **Empty file:** put.gd won't upload a file of 0 bytes.
 - **Over the limit:** raise **Largest file**, **Files in a batch** or **Largest batch** in **Settings → Advanced → Resource limits**.
-- **You updated put.gd:** quit put.gd from its tray menu, then try again.
+- **You updated put.gd.** [Restart put.gd](updating.md#after-a-package-update), then try again.
 
 ### Recording will not start
 
@@ -203,6 +203,10 @@ put.gd's message names what is missing: an [encoder](record.md#if-recording-will
 
 1. Plug a microphone in. The bar offers it within a second or two.
 2. Still missing? Make it your input device in your desktop's sound settings, or choose it in [**Settings → Capture → Screen recording → Microphone**](settings.md#capture).
+
+## My destinations and hotkeys disappeared after a downgrade
+
+Look in `~/.config/putgd` for a file starting with `config.before-older-version-` or `config.unreadable-`. **Settings → General → Updates** can also show the first kind. Follow the [steps to restore your settings](https://github.com/putgd/put.gd-desktop/blob/v27.101.13331/docs/design/configuration.md#get-your-old-settings-back).
 
 ## Get help
 
@@ -249,4 +253,4 @@ Only for source builds, or if you chose to use your own app. Official packages d
 
 ### Full error reference
 
-Every error code and its recovery is in the [desktop app's error reference](https://github.com/putgd/put.gd-desktop/blob/nightly/docs/user/errors.md).
+Every error code and its recovery is in the [desktop app's error reference](https://github.com/putgd/put.gd-desktop/blob/v27.101.13331/docs/user/errors.md).

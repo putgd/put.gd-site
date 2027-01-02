@@ -9,6 +9,11 @@ put.gd checks once a day and tells you when a new version is out. Nothing instal
   <img src="/_site/shots/updates-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/updates-dark.webp 1368w, /_site/shots/updates-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="The Updates section in General shows the Stable channel, version count option and Check now button.">
 </picture>
 
+!!! warning "Before updating to 27.101"
+    Save, upload or discard every open recording first. Version 26.1221.9027 deletes unfinished recordings when it quits. If you can't save, [copy the original before you close the review](whats-new.md#before-you-update).
+
+If you installed with the [Nix flake](index.md#nixos), update through Nix.
+
 ## What the Updates section shows
 
 Open **Settings → General** and scroll to **Updates**. The picture shows a stable Fedora package with the daily check off.
@@ -28,7 +33,7 @@ Open the application menu to see the version. For a bug report, choose **About p
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 528px" srcset="/_site/shots/about-light.avif 528w, /_site/shots/about-light@2x.avif 1056w">
   <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 528px" srcset="/_site/shots/about-dark.avif 528w, /_site/shots/about-dark@2x.avif 1056w">
   <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 528px" srcset="/_site/shots/about-light.webp 528w, /_site/shots/about-light@2x.webp 1056w">
-  <img src="/_site/shots/about-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 528px" srcset="/_site/shots/about-dark.webp 528w, /_site/shots/about-dark@2x.webp 1056w" width="528" height="361" loading="lazy" alt="About put.gd shows version 26.1216.8709, a collapsed Build details section and the website link.">
+  <img src="/_site/shots/about-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 528px" srcset="/_site/shots/about-dark.webp 528w, /_site/shots/about-dark@2x.webp 1056w" width="528" height="361" loading="lazy" alt="About put.gd shows version 27.101.13331, a collapsed Build details section and the website link.">
 </picture>
 
 ## Who is told
@@ -50,7 +55,7 @@ The packages add put.gd's repository, so updates arrive like any other package's
 
 To use a terminal instead, copy the command from the **Or in a terminal** row.
 
-On GNOME, an update that changes put.gd's Shell extension asks you to log out and back in. Until you do, window and desktop captures work, but region captures and recordings are refused.
+After installing a package, [restart put.gd](#after-a-package-update).
 
 ## Update the Arch package
 
@@ -62,12 +67,20 @@ sudo pacman -Syu
 
 On Omarchy, run `omarchy update` instead. Omarchy refuses a direct `pacman -Syu`.
 
+## After a package update
+
+Choose **Restart put.gd** in the notification. If you missed it, quit put.gd and open it again. The old version can fail to capture, record or upload. If put.gd is busy, finish your work and try again.
+
+On GNOME Wayland, log out and back in to load the new extension. Restarting the app alone won't load it.
+
 ## Update the AppImage
 
 1. In **Updates**, click **Download and install**.
 2. Click **Restart put.gd**.
 
 put.gd checks the download and replaces your AppImage, keeping its name. It won't update during a recording or upload, or when the folder isn't writable or is short of space, and says which.
+
+From 27.101 on, if put.gd is idle and you open a newer AppImage on the same channel, the new version takes over. The old file stays on disk. To keep **Launch at login** working when you update by hand, replace the old file in the same folder and make the new one executable.
 
 ### If the new version won't start
 
@@ -91,7 +104,7 @@ The old version stays beside the AppImage as a hidden file until the new one has
 
 ## Switch between nightly and stable
 
-Switching [from nightly to stable](index.md#stable-or-nightly) usually installs an older version.
+Switching [from nightly to stable](index.md#stable-or-nightly) usually installs an older version. Before installing an older version outside put.gd, copy `~/.config/putgd/config.json` somewhere safe. See [how to recover missing settings](troubleshooting.md#my-destinations-and-hotkeys-disappeared-after-a-downgrade).
 
 === "AppImage"
 

@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""Capture-host side of tools/shots/capture.py. Copied into a private run
-directory on the host and run as `python3 -I RUN/agent.py RUN COMMAND ...`
-over pinned SSH. Every process it starts is recorded under RUN/pids so the
-workstation can stop exactly those PIDs.
+"""Run in the disposable GNOME session. Track child processes under RUN/pids.
 
 Environments:
   session  the logged-in desktop session (Wayland socket, session bus)
@@ -12,7 +9,7 @@ Environments:
 
 Commands: spawn NAME ENV [--activate] -- ARGV..., kill NAME, killall, alive NAME, send NAME LINE,
 wait-line NAME TEXT SECONDS, cli METHOD [JSON], gsettings get|set ..., ext-info,
-logout, foreign-apps, keyring-put REF (JSON on stdin), keyring-delete REF,
+keyring-put REF (JSON on stdin), keyring-delete REF,
 keyring-status, backdrop COLOR (the backdrop process itself)."""
 import base64
 import json
@@ -29,7 +26,7 @@ UID = os.getuid()
 RUNTIME = f'/run/user/{UID}'
 SESSION_KEYS = ('WAYLAND_DISPLAY', 'DISPLAY', 'XAUTHORITY', 'DBUS_SESSION_BUS_ADDRESS', 'XDG_CURRENT_DESKTOP',
                 'XDG_SESSION_TYPE', 'XDG_SESSION_DESKTOP', 'DESKTOP_SESSION', 'XDG_MENU_PREFIX', 'XDG_DATA_DIRS',
-                'LANG', 'GDMSESSION')
+                'LANG', 'GDMSESSION', 'TZ')
 KEYCHAIN_SERVICE = 'putgd'  # QtKeychain service name used by the app's CredentialStore
 
 
@@ -43,6 +40,8 @@ def session_env():
     found = dict(line.split('=', 1) for line in out.stdout.splitlines() if '=' in line)
     env = {k: os.environ[k] for k in ('HOME', 'USER', 'LOGNAME', 'PATH', 'SHELL') if k in os.environ}
     env.update({k: found[k] for k in SESSION_KEYS if k in found})
+    if 'TZ' in os.environ:
+        env['TZ'] = os.environ['TZ']
     env.setdefault('DBUS_SESSION_BUS_ADDRESS', f'unix:path={RUNTIME}/bus')
     env['XDG_RUNTIME_DIR'] = RUNTIME
     if 'WAYLAND_DISPLAY' in env and not env['WAYLAND_DISPLAY'].startswith('/'):
@@ -187,8 +186,7 @@ def backdrop(color):
     RUN/backdrop.fifo: `color RRGGBB`, `clip PATH` (own the clipboard with that
     file, as a file manager's Copy does), `token` (write an xdg-activation token for
     the next launch to RUN/activation-token) and `quit`."""
-    # Shared-memory buffers: a lone full-screen GL surface can be scanned out directly,
-    # and then GNOME's screencast (which feeds the lab VNC) stops getting new frames.
+    # Keep the backdrop in shared memory while the compositor captures the stage.
     os.environ['GSK_RENDERER'] = 'cairo'
     import gi
     gi.require_version('Gtk', '4.0')
@@ -269,31 +267,6 @@ def cli(method, params):
     return 0
 
 
-def foreign_apps():
-    """Apps the user started in the desktop session (GNOME puts each in an
-    app-*.scope); session services, autostarted helpers and anything started
-    over SSH are not listed."""
-    found = {}
-    for proc in Path('/proc').iterdir():
-        if not proc.name.isdigit():
-            continue
-        try:
-            if proc.stat().st_uid != UID:
-                continue
-            cgroup = (proc / 'cgroup').read_text()
-            comm = (proc / 'comm').read_text().strip()
-        except OSError:
-            continue
-        match = re.search(r'/app\.slice/(app-[^/\n]*\.scope)', cgroup)
-        if not match:
-            continue
-        scope = match.group(1)
-        if 'SettingsDaemon' in scope or 'autostart' in scope:
-            continue
-        found.setdefault(scope, set()).add(comm)
-    return {scope: sorted(names) for scope, names in sorted(found.items())}
-
-
 def secret_schema():
     import gi
     gi.require_version('Secret', '1')
@@ -340,6 +313,8 @@ def keyring_put(reference):
         value = json.loads(raw)
     except ValueError:
         fail('credential input is not JSON')
+    if isinstance(value, dict) and "access_key_id" in value:
+        value = {"accessKey": value["access_key_id"], "secretKey": value.get("secret_access_key"), "sessionToken": ""}
     if set(value) != {'accessKey', 'secretKey', 'sessionToken'} or not all(isinstance(v, str) for v in value.values()) \
             or not value['accessKey'] or not value['secretKey']:
         fail('credential input has the wrong shape')
@@ -399,12 +374,6 @@ def main():
                                 text=True, timeout=20)
         info = dict(line.strip().split(': ', 1) for line in result.stdout.splitlines() if ': ' in line)
         print(json.dumps({'ok': result.returncode == 0, 'info': info}))
-    elif command == 'logout':
-        result = subprocess.run(['gnome-session-quit', '--logout', '--no-prompt'], env=environment('session'),
-                                capture_output=True, text=True, timeout=30)
-        print(json.dumps({'ok': result.returncode == 0}))
-    elif command == 'foreign-apps':
-        print(json.dumps({'ok': True, 'apps': foreign_apps()}))
     elif command == 'keyring-status':
         os.environ.update(environment('session'))
         print(json.dumps({'ok': True, **keyring_status()}))

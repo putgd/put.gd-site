@@ -41,9 +41,9 @@ A Proton link opens a Proton Drive share page, not the image itself, so chat app
 
 ## Common mistakes
 
-- **"The private keychain is unavailable."** Your desktop has no default keyring, or it is locked. Create or unlock your login keyring, for example in GNOME's Passwords and Keys, then click **Connect Proton Drive…** again.
+- **"The private keychain is unavailable."** Your desktop has no default keyring, or it is locked. Create or unlock your login keyring, for example in GNOME’s Passwords and Keys. Choose **Check account and folder**. Reconnect only if Proton asks you to sign in again.
 - **A large file is refused.** If your Proton Drive is full, free up space. If the file is over your plan's limit for one file, upload a smaller file or change plan.
-- **A slow upload times out.** Raise **Request deadline** under **Advanced link settings**.
+- **An upload stalls.** Check your connection. An upload can keep going as long as it makes progress.
 - **You renamed the upload folder in Proton.** Click **Refresh folders** beside **Upload folder** to show the new name. Uploads keep going to the same folder.
 
 ## What isn't available
@@ -58,7 +58,7 @@ Open **Advanced link settings** on the destination:
 | Setting | What it does |
 | --- | --- |
 | **Link expiration** | How long new links stay active: 0 to 365 days, where 0 means **No expiration**. |
-| **Request deadline** | How long each request to Proton may take: 1 to 86,400 seconds, 120 by default. Raise it for large recordings on a slow connection. |
+| **Request deadline** | Defaults to 120 seconds. For uploads, put.gd waits at least five minutes for progress and again for Proton to finish. |
 | **New link password** | Type a password and click **Store link password** to require it on new links. **Use no link password** clears it. |
 
 **Link expiration** and **New link password** apply only to new links. When a link expires, History says so and turns off **Copy link** and **Open in browser**. The file stays in your Drive.

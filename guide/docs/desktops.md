@@ -1,25 +1,25 @@
 # Your desktop
 
-put.gd supports GNOME 50, KDE Plasma, Cinnamon, Budgie and Hyprland. This page says what to set up on yours and what to expect.
+put.gd supports GNOME 50 and 51, KDE Plasma, Cinnamon, Budgie and Hyprland. This page says what to set up on yours and what to expect.
 
 <picture class="shot">
-  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 270px" srcset="/_site/shots/tray-light.avif 270w, /_site/shots/tray-light@2x.avif 540w">
-  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 270px" srcset="/_site/shots/tray-dark.avif 270w, /_site/shots/tray-dark@2x.avif 540w">
-  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 270px" srcset="/_site/shots/tray-light.webp 270w, /_site/shots/tray-light@2x.webp 540w">
-  <img src="/_site/shots/tray-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 270px" srcset="/_site/shots/tray-dark.webp 270w, /_site/shots/tray-dark@2x.webp 540w" width="270" height="603" loading="lazy" alt="The put.gd tray menu on GNOME with capture, recording and upload actions.">
+  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 257px" srcset="/_site/shots/tray-light.avif 257w, /_site/shots/tray-light@2x.avif 514w">
+  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 257px" srcset="/_site/shots/tray-dark.avif 257w, /_site/shots/tray-dark@2x.avif 514w">
+  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 257px" srcset="/_site/shots/tray-light.webp 257w, /_site/shots/tray-light@2x.webp 514w">
+  <img src="/_site/shots/tray-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 257px" srcset="/_site/shots/tray-dark.webp 257w, /_site/shots/tray-dark@2x.webp 514w" width="257" height="590" loading="lazy" alt="The put.gd tray menu on GNOME with capture, recording and upload actions.">
 </picture>
 
-On every desktop, click the tray icon to open History, or right-click it for this menu. The pictures in this guide all come from GNOME.
+If your desktop has a tray, click the tray icon to open History, or right-click it for this menu. The pictures in this guide all come from GNOME.
 
 To see what your own desktop supports, open **Settings → Advanced → Desktop support details**.
 
 ## GNOME
 
-**Install.** GNOME 50 on Wayland needs put.gd's Shell extension to capture your screen. put.gd sets it up itself: start put.gd and [log out and back in once](index.md#on-gnome-log-out-once) when it asks.
+**Install.** GNOME 50 and 51 on Wayland needs put.gd's Shell extension to capture your screen. put.gd sets it up itself: start put.gd and [log out and back in once](index.md#on-gnome-log-out-once) when it asks.
 
 **After an update.** When an update brings a new extension, log out and back in once. Until then, a feature that needs it, such as **Copy text from region** or scrolling capture, says so.
 
-**Tray.** The icon sits in the top bar through GNOME's AppIndicator extension. Without that extension there is no tray icon, but notifications still appear.
+**Tray.** The icon sits in the top bar through GNOME's AppIndicator extension. On Fedora, install `gnome-shell-extension-appindicator`, log out and back in, then turn it on in Extensions. Without a tray, reopen put.gd from your apps.
 
 **Region selection.** The desktop keeps moving while you drag. Press ++esc++ or right-click to cancel.
 
@@ -29,7 +29,7 @@ To see what your own desktop supports, open **Settings → Advanced → Desktop 
 
 **Install.** Plasma works on Wayland or X11 with nothing extra to install. The AppImage needs Plasma 6. On Plasma 5.27 it says so and exits, so use the DEB. Aurora uses the AppImage.
 
-**Region selection.** On Wayland, a crosshair and rectangle appear over the live desktop. On X11 it works as on Cinnamon.
+**Region selection.** On Wayland, a crosshair and rectangle appear over the live desktop. If the outline shows up in your screenshot, capture it again. On X11 it works as on Cinnamon.
 
 **Recording.** On Wayland, Plasma 6.6 and later leave the recording bar out of your video. Debian 13's older Plasma doesn't, so the bar can appear when you record a whole monitor.
 
@@ -45,7 +45,7 @@ To see what your own desktop supports, open **Settings → Advanced → Desktop 
 
 Budgie 10.10 on Wayland, as in Fedora 44 and Ubuntu Budgie 26.04, is supported. Budgie 10.9 runs on X11 and works as Cinnamon does.
 
-**Capture window.** This needs labwc 0.20 or newer. Fedora 44 and Ubuntu 26.04 ship an older one, so the **Capture window** button shows a warning there. Capture a region instead.
+**Capture window.** Apps that draw their own title bar, such as Firefox, can have black margins. On Wayland, window capture needs labwc 0.20 or newer. Fedora 44 and Ubuntu 26.04 ship an older one, so the **Capture window** button shows a warning there. Capture a region instead.
 
 **Hotkeys.** A key Budgie already uses, such as ++print-screen++, is reported as a conflict in **Settings → Hotkeys** and left alone.
 
@@ -55,7 +55,7 @@ Budgie 10.10 on Wayland, as in Fedora 44 and Ubuntu Budgie 26.04, is supported. 
 
 ## Hyprland
 
-Hyprland is supported and tested on Omarchy. Other Hyprland setups run the same code but aren't tested.
+On Omarchy and [NixOS](index.md#nixos), choose **Capture window** in the tray to pick a window with the pointer. The hotkey captures the active window.
 
 **Hotkeys.** put.gd adds its keys while it runs and writes nothing to your Hyprland configuration. A key another bind already uses is reported as a conflict. Hotkeys need Hyprland's Lua configuration. With the older `hyprland.conf`, use the tray.
 
@@ -69,7 +69,7 @@ Plasma runs on either, so these also depend on your session.
 
 | | X11 | Wayland |
 | --- | --- | --- |
-| **Capture window** | Anything overlapping the window appears in the image. | GNOME captures the window on its own. Plasma includes the title bar and leaves out shadows. Budgie leaves out the title bar. |
+| **Capture window** | Anything overlapping the window appears in the image. | GNOME includes its menus and tooltips. Plasma includes the title bar and leaves out shadows. Budgie leaves out the desktop’s title bar. |
 | **Region selection** | Close any open menu first. | GNOME's selector opens over an open menu. Plasma closes the menu. |
 
 To include a menu on any desktop, use [Screenshot first](capture.md#capture-an-open-menu). To upload from your file manager on any of them, see [Upload from your file manager](file-manager.md).

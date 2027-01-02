@@ -1,6 +1,6 @@
 # Record the screen
 
-Record an area of your screen, with your voice if you like, tidy up the clip, then choose what happens to it. Nothing is saved or uploaded until you choose.
+Record an area of your screen, with your voice if you like, tidy up the clip, then choose what happens to it. Only **Upload** sends it to your destination. If put.gd closes before you finish, it keeps the original on this computer.
 
 <picture class="shot">
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/record-bar-light.avif 1278w, /_site/shots/record-bar-light@2x.avif 2556w">
@@ -18,15 +18,27 @@ Record an area of your screen, with your voice if you like, tidy up the clip, th
 
 GNOME needs the put.gd Shell extension to select the area; see [GNOME](desktops.md#gnome). On Budgie and Hyprland the area has to sit on one monitor.
 
+## Recover a recording
+
+If put.gd quits, crashes or closes when you log out before you finish, check **History → Manage → Open recovered recordings**. The option appears when there are files to recover. On KDE Plasma, logging out closes the review without asking.
+
+**The original still shows everything you cut, blurred or covered.** Check it before sharing. Recovered files take up space until you delete them.
+
+If you just lost sight of an open review, choose **Show recording (review)** in the tray.
+
 ## The floating bar
+
+On Wayland, drag the background of the bar to move it. put.gd asks the desktop to keep the screen on while you record.
 
 | Format | Good for |
 | --- | --- |
 | **Compatible video — MP4 (H.264)** | Sharing links. This is the default. |
 | **Smaller video — MP4 (H.265)** | Smaller files, but Firefox and Chrome on Linux can't play these links. |
 | **Browser video — WebM (VP9)** | Browsers, except older Safari. |
-| **Animated GIF** | Short silent clips: at most 60 seconds, scaled to fit 1280 pixels. |
-| **Animated WebP — silent** | The same limits as GIF, in a smaller file. |
+| **Animated GIF** | Short silent clips. By default, up to 60 seconds and 1280 pixels on the longest side. |
+| **Animated WebP — silent** | Short silent clips with the same limits as GIF. |
+
+Change the limits for GIF and WebP in **Settings → Advanced → Resource limits**. Trim a long clip to fit. put.gd scales larger pictures down.
 
 **System audio** records the sound your computer plays. The format and sound lock when recording begins. While recording, the bar has **Pause** and **Resume**, and your hotkey also stops the recording. If the bar has no room outside the area, it shrinks to a small handle that appears in the clip.
 
@@ -49,7 +61,7 @@ Turn on **Draw a ring at each click** in [**Settings → Capture**](settings.md#
   <img src="/_site/shots/record-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/record-dark.webp 1488w, /_site/shots/record-dark@2x.webp 2976w" width="1488" height="948" loading="lazy" alt="Review recording with an arrow over the video, trim handles on the timeline and the arrow’s timing controls above the timeline.">
 </picture>
 
-Stopping always opens this private review. A clip that needs no changes can go straight to **Upload**.
+When you stop, the review opens. A clip that needs no changes can go straight to **Upload**.
 
 | To | Do this |
 | --- | --- |
@@ -60,6 +72,8 @@ Stopping always opens this private review. A clip that needs no changes can go s
 | Draw on the video | Select a time range, open **Annotate** and drag an arrow or shape on the picture. With no range selected, the mark lasts for the whole recording |
 | Change when a drawing appears | Drag either end of its bar below the filmstrip, or edit **Shows from** and **Until** |
 | Undo | ++ctrl+z++ |
+
+If covers overlap, drag the top edge of the timeline up to see more rows. Scroll over the rows to reach the others.
 
 Click **Edits** above the timeline to list each trim, cut, cover and drawing. The preview is silent, but the sound stays in the file. **Format** switches between MP4, WebM, GIF and WebP, and GIF and WebP count only the time you keep.
 

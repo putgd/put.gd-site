@@ -103,7 +103,7 @@ An `http://` address works without asking only for a server on this computer. Fo
 
 - **Token didn't save after import.** Click **Save to keychain** (**Use for this session** if **Credential storage** is **This session only**) under **Credentials** right after importing.
 - **Reply can't be read.** If your server compresses the upload reply, turn compression off for that route.
-- **Link refused for repeating a secret.** A long ID such as an album ID can look like a key. If your server's links repeat it, clear **Secret** on its row.
+- **Link refused for repeating a secret.** Check [which field to change](#if-a-link-contains-a-saved-secret) before you retry.
 - **ShareX features put.gd doesn't have.** Prompts (`{select}`, `{prompt}`, `{inputbox}`, `{outputbox}`), URL shorteners and sharing services are refused on import, with a reason. Date and random codes such as `%y` are kept as plain text, with a note.
 
 ## Good to know
@@ -168,3 +168,13 @@ These read the server's reply, in **URL**, **Thumbnail URL**, **Deletion URL** a
 | `{secret:key}` | A stored secret, in **Deletion URL** only and on its own | `https://up.example.com/del/{json:id}/{secret:arguments/token}` |
 
 To use a literal `{`, `}`, `|` or `\` in any template, put `\` before it.
+
+## If a link contains a saved secret
+
+Check the field named in History. Look for the file on the server before choosing **Retry upload**, which sends it again.
+
+For a password or key, keep **Secret** on and change the server to leave it out of links. For a public value such as an album ID, check where you entered it.
+
+- In a header, parameter or **Form fields** row, turn off **Secret** and enter the value again.
+- If **Body text** contains no credentials, turn off **Secret** beside it and enter the body again. If it also contains a password or key, keep **Secret** on, remove the public value and choose **Save to keychain** or **Use for this session**.
+- For **Other secret values**, put the public value directly in the address and remove it from the list.

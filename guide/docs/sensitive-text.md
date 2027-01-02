@@ -16,7 +16,7 @@ Have put.gd read each capture before it uploads, and warn you or cover it when i
 **Card numbers**, **Keys and tokens** and **My redaction list** start on **Warn**. **Email addresses**, **Phone numbers**, **IP addresses** and **My username and name** start **Off**, because many screenshots show some of those. **Apply to all kinds** sets them all at once.
 
 !!! warning "It only covers what it detects"
-    Recognition can miss very small, faint or low-contrast text, and a number split across two lines. A capture that uploads without a prompt can still show something private. Look before you share.
+    Recognition can miss words under red spelling lines, very small, faint or low-contrast text, and a number split across two lines. A capture that uploads without a prompt can still show something private. Tesseract misses more private text than **PaddleOCR (default)**. Look before you share.
 
 ## When it finds something
 
@@ -49,14 +49,14 @@ When nothing in the capture is secret, choose **Upload anyway**.
 ??? note "What a false-alarm report holds"
     - It holds the capture as checked, the capture with the suggested covers, the text put.gd read and which rule matched. The pictures and text are not redacted.
     - It leaves out your destination settings, saved keys and the words on your redaction list.
-    - Reports sit next to put.gd's logs, normally in `~/.local/state/putgd/false-alarms/`. They are removed after 14 days, or sooner when they pass 50 MB.
+    - Reports sit next to put.gd's logs, normally in `~/.local/state/putgd/false-alarms/`. By default they go after 14 days, or sooner if they pass 50 MB. Change these limits in **Settings → Advanced → Resource limits → Logs**.
     - **Clear logs…** in [Settings → Advanced](settings.md#advanced) deletes them. A [diagnostics package](troubleshooting.md#get-help) you create includes them.
 
 ## What is checked
 
 Region, window, monitor, desktop and [scrolling](scrolling.md) captures, images uploaded from the clipboard, and PNG and JPEG files you upload [from your file manager](file-manager.md).
 
-Not checked: **Capture region & edit**, recordings, other kinds of file, and retries of an earlier upload. A capture that only saves on this computer isn't read either.
+The editor skips this check, including for pictures you paste or insert. Use [Quick redact](edit.md#quick-redact) and check the picture yourself. The check also skips recordings, other kinds of file and retries of an earlier upload. A capture that only saves on this computer isn't read either.
 
 The check uses the languages and [recognition engine](copy-text.md#recognition-engine) chosen in **Settings → Text & redaction → Text recognition**. It takes under half a second for a typical region, and longer for a screen full of small text. IP address checks skip `127.0.0.1` and `0.0.0.0`.
 
@@ -72,7 +72,7 @@ The check uses the languages and [recognition engine](copy-text.md#recognition-e
 **My redaction list** covers words you choose, such as a host name, a client or a project name. Add them in **Settings → Text & redaction → My redaction list**:
 
 - **Words and phrases** takes one word or phrase per line. Case and accents don't matter, and `Project Aurora` also covers `project-aurora`.
-- **Regular expressions** takes one pattern per line, such as `\bJIRA-\d+\b` for ticket numbers.
+- **Regular expressions** takes up to 50 patterns, one per line, with up to 500 characters each. For example, use `\bJIRA-\d+\b` for ticket numbers. Patterns are case-sensitive unless they start with `(?i)`.
 
 The list stays on this computer. It is never uploaded or written to put.gd's logs.
 
