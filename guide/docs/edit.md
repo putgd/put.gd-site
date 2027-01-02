@@ -6,7 +6,7 @@ Hide private details, add marks to an image, and upload only the finished result
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/edit-light.avif 1609w, /_site/shots/edit-light@2x.avif 3218w">
   <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/edit-dark.avif 1609w, /_site/shots/edit-dark@2x.avif 3218w">
   <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/edit-light.webp 1609w, /_site/shots/edit-light@2x.webp 3218w">
-  <img src="/_site/shots/edit-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/edit-dark.webp 1609w, /_site/shots/edit-dark@2x.webp 3218w" width="1609" height="1020" loading="lazy" alt="The Step number tool is active in the editor. Two numbered markers, a box, an arrow, a label, a highlight and a redaction mark the Apollo 11 plaque.">
+  <img src="/_site/shots/edit-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/edit-dark.webp 1609w, /_site/shots/edit-dark@2x.webp 3218w" width="1609" height="1020" loading="lazy" alt="The Apollo 11 plaque in the editor with a magnifier over the western hemisphere, two numbered steps and a redaction.">
 </picture>
 
 1. Choose **Edit** in the header, or **Capture region & edit** in the tray. If editing is your default capture action, the main button reads **Capture region & edit**. It has no key until you set one in [hotkeys](settings.md#hotkeys).

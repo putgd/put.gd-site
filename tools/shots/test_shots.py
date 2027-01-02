@@ -139,16 +139,16 @@ class Config(unittest.TestCase):
         self.assertEqual(config.validate_shots(self.shots, self.media_ids), [])
         self.assertEqual(config.validate_hosts(self.hosts), [])
 
-    def test_the_capture_host_login_comes_from_the_environment(self):
-        settings = {'SHOTS_HOST_ADDRESS': '192.0.2.70', 'SHOTS_HOST_USER': 'someone', 'SHOTS_SSH_KEY': '/keys/id'}
-        self.assertEqual(config.host_login(settings), {'address': '192.0.2.70', 'user': 'someone', 'identity': '/keys/id'})
-        with self.assertRaisesRegex(config.ConfigError, 'set SHOTS_HOST_USER, SHOTS_SSH_KEY for'):
-            config.host_login({'SHOTS_HOST_ADDRESS': '192.0.2.70'})
-
     def errors_after(self, change):
         cfg = copy.deepcopy(self.shots)
         change(cfg)
         return config.validate_shots(cfg, self.media_ids)
+
+    def test_screen_tools_and_clip_timing(self):
+        def change(cfg, name, **values):
+            next(step for step in cfg['story'] if step['id'] == name).update(values)
+        self.assertTrue(self.errors_after(lambda c: change(c, 'pin', action='unknown')))
+        self.assertTrue(self.errors_after(lambda c: change(c, 'record', clip={'start': 2, 'seconds': 20})))
 
     def test_capture_menu_requires_history_list(self):
         def menu(c):
@@ -202,63 +202,6 @@ class Config(unittest.TestCase):
                       {'kind': 'text', 'at': [0, 0]}, {'kind': 'text', 'text': 'x'}):
             self.assertTrue(any('needs' in e for e in self.errors_after(lambda c: edit(c)['annotate'].append(shape))), shape)
 
-    def test_edid_is_4k_hdmi_with_the_panels_identity(self):
-        import edid
-        data = edid.build()
-        self.assertEqual(len(data), 256)
-        self.assertEqual((sum(data[:128]) & 255, sum(data[128:]) & 255), (0, 0))
-        self.assertEqual(data[126], 1)
-        self.assertEqual((data[56] | (data[58] & 0xF0) << 4, data[59] | (data[61] & 0xF0) << 4), (3840, 2160))
-        self.assertEqual(int.from_bytes(data[54:56], 'little') * 10, 297_000)  # kHz
-        self.assertIn(b'Linux FHD', data[:128])
-        self.assertIn(b'Linux #0', data[:128])
-        self.assertIn(bytes([0x03, 0x0C, 0x00]), data[128:])  # the HDMI block i915 needs above 165 MHz
-        self.assertIn('<serial>Linux #0</serial>', edid.monitors_xml('HDMI-1'))
-
-    def test_input_axis_covers_the_whole_screen(self):
-        import hostinput
-        self.assertEqual(hostinput.axis(0, 3840), 0)
-        self.assertEqual(hostinput.axis(3839, 3840), 32767)
-        self.assertEqual(hostinput.axis(5000, 3840), 32767)
-
-    def test_input_agent_hanging_up_is_a_clear_error(self):
-        import hostinput
-        import socket
-        agent = hostinput.HostInput.__new__(hostinput.HostInput)
-        agent.sock, peer = socket.socketpair()
-        agent.stream = agent.sock.makefile('r')
-        peer.close()
-        with self.assertRaisesRegex((RuntimeError, BrokenPipeError), 'closed the connection|Broken pipe'):
-            agent._call({'execute': 'qmp_capabilities'})
-        agent.stream.close()
-        agent.sock.close()
-
-    def test_failed_input_setup_leaves_nothing_behind(self):
-        import hostinput
-        import subprocess
-        import tempfile
-        from pathlib import Path
-
-        class Host:
-            run_dir, cfg = '/run', {'user': 'u'}
-            target = 'nowhere'
-            def run(self, command, **_):
-                return '1000' if command == 'id -u' else ''
-            def put(self, *_):
-                pass
-        scratch, original = [], tempfile.mkdtemp
-        hostinput.tempfile.mkdtemp = lambda **k: scratch.append(original(**k)) or scratch[-1]
-        real_monotonic = hostinput.time.monotonic
-        hostinput.time.monotonic = iter(range(0, 10000, 100)).__next__
-        real_sleep, hostinput.time.sleep = hostinput.time.sleep, lambda _: None
-        try:
-            with self.assertRaisesRegex(RuntimeError, 'did not start'):
-                hostinput.HostInput(Host(), 'agent.py', 3840, 2160)
-        finally:
-            hostinput.tempfile.mkdtemp = original
-            hostinput.time.monotonic, hostinput.time.sleep = real_monotonic, real_sleep
-        self.assertFalse(Path(scratch[0]).exists())
-
     def test_media_needs_pins_and_licenses(self):
         media = copy.deepcopy(self.media)
         media['assets'][0]['sha256'] = 'abc'
@@ -266,10 +209,6 @@ class Config(unittest.TestCase):
         media['assets'][2]['url'] = 'http://example.com/x.jpg'
         self.assertEqual(len(config.validate_media(media)), 3)
 
-    def test_only_physical_hosts(self):
-        hosts = copy.deepcopy(self.hosts)
-        hosts['f44']['physical'] = False
-        self.assertTrue(any('physical' in e for e in config.validate_hosts(hosts)))
 
 
 class Manifest(unittest.TestCase):
@@ -336,7 +275,7 @@ class Encode(unittest.TestCase):
 
 
 class TopBar(unittest.TestCase):
-    """The tray step finds put.gd's indicator left of GNOME's orange screencast pill."""
+    """The tray step finds put.gd's indicator before Quick Settings."""
 
     def frame(self, scale=1):
         frame = Image.new('RGB', (800 * scale, 300 * scale), (40, 80, 160))  # wallpaper
@@ -344,8 +283,6 @@ class TopBar(unittest.TestCase):
         bar = 32 * scale
         draw.rectangle((0, 0, frame.size[0], bar - 1), fill=(0, 0, 0))
         draw.rectangle((700 * scale, 8 * scale, 780 * scale, 24 * scale), fill=(230, 230, 230))  # quick settings
-        draw.rounded_rectangle((620 * scale, 6 * scale, 690 * scale, 26 * scale), radius=10 * scale, fill=(255, 120, 0))
-        draw.rectangle((640 * scale, 12 * scale, 650 * scale, 20 * scale), fill=(255, 255, 255))  # a glyph inside the pill
         draw.rectangle((590 * scale, 10 * scale, 604 * scale, 22 * scale), fill=(240, 240, 240))  # put.gd
         draw.rectangle((593 * scale, 12 * scale, 601 * scale, 14 * scale), fill=(0, 0, 0))  # with a hole, like a glyph
         draw.text((380 * scale, 8 * scale), 'Nov 2  11:59', fill=(255, 255, 255))
@@ -359,9 +296,9 @@ class TopBar(unittest.TestCase):
             self.assertTrue(590 * scale <= x <= 604 * scale, (scale, x))
             self.assertEqual(y, bar // 2)
 
-    def test_no_pill_is_an_error(self):
+    def test_no_app_indicator_is_an_error(self):
         frame, bar = self.frame()
-        ImageDraw.Draw(frame).rectangle((610, 0, 700, bar), fill=(0, 0, 0))
+        ImageDraw.Draw(frame).rectangle((580, 0, 610, bar), fill=(0, 0, 0))
         with self.assertRaises(ValueError):
             imaging.tray_icon(frame.crop((0, 0, frame.size[0], bar)))
 

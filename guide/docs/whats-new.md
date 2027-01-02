@@ -2,6 +2,13 @@
 
 Keep a picture in view while you work, combine screenshots and find an unfinished recording after put.gd closes.
 
+<picture class="shot">
+  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/pin-light.avif 1488w, /_site/shots/pin-light@2x.avif 2976w">
+  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/pin-dark.avif 1488w, /_site/shots/pin-dark@2x.avif 2976w">
+  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/pin-light.webp 1488w, /_site/shots/pin-light@2x.webp 2976w">
+  <img src="/_site/shots/pin-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/pin-dark.webp 1488w, /_site/shots/pin-dark@2x.webp 2976w" width="1488" height="928" loading="lazy" alt="A pinned close-up of Earth floats above the History list.">
+</picture>
+
 ## Before you update
 
 !!! warning "Finish every recording first"

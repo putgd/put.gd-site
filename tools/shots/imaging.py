@@ -2,7 +2,7 @@
 backdrop, resolving crop specs, privacy checks, cropping and encoding.
 
 Rectangles are [x, y, width, height] in screen pixels. The capture host runs
-at scale 1, so a capture's native pixels are the @2x output and 1x is a
+at scale 2, so a capture's native pixels are the @2x output and 1x is a
 half-size downscale.
 
 `python3 -I imaging.py encode JOB.json` runs the encoder on the capture host
@@ -24,11 +24,6 @@ def parse_color(value):
     if len(value) != 6:
         raise ValueError(f'not a #rrggbb colour: {value!r}')
     return tuple(int(value[i:i + 2], 16) for i in (0, 2, 4))
-
-
-def from_bgrx(width, height, data):
-    """An RFB framebuffer (32bpp little-endian B,G,R,X) as an RGB image."""
-    return Image.frombuffer('RGB', (width, height), bytes(data), 'raw', 'BGRX', 0, 1)
 
 
 def color_mask(image, color, tolerance=12):
@@ -97,32 +92,21 @@ def bar_height(frame, scale=1, dark=50):
     return height
 
 
-def _is_orange(pixel):
-    r, g, b = pixel[:3]
-    return r > 200 and 60 < g < 170 and b < 80
-
-
 def tray_icon(bar, scale=1, bright=150):
-    """Centre of put.gd's indicator in the top bar (an RGB image of the bar's full width):
-    the bright cluster immediately left of GNOME's orange screencast pill, which the lab's
-    VNC screencast always shows. Raises ValueError when the bar has neither."""
+    """The only indicator before Quick Settings in a clean container session."""
     width, height = bar.size
     px = bar.convert('RGB').load()
-    rows = range(0, height, 2)
-    orange = [x for x in range(width) if any(_is_orange(px[x, y]) for y in rows)]
-    if not orange:
-        raise ValueError('no screencast pill in the top bar')
-    lit = [any(sum(px[x, y]) > 3 * bright for y in rows) for x in range(width)]
-    x = min(orange) - 1
-    while x > 0 and not lit[x]:
-        x -= 1
-    if x <= 0:
-        raise ValueError('nothing is left of the screencast pill in the top bar')
-    right, gap = x, 0
-    while x > 0 and gap <= 3 * scale:
-        x -= 1
-        gap = 0 if lit[x] else gap + 1
-    left = x + gap + 1
+    lit = [x for x in range(width * 7 // 10, width)
+           if any(sum(px[x, y]) > 3 * bright for y in range(0, height, 2))]
+    if not lit:
+        raise ValueError('no indicators on the right of the top bar')
+    left = right = lit[0]
+    for x in lit[1:]:
+        if x - right > 4 * scale:
+            break
+        right = x
+    if right == lit[-1]:
+        raise ValueError('no separate app indicator before Quick Settings')
     return [(left + right) // 2, height // 2]
 
 

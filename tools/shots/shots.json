@@ -20,6 +20,7 @@
     {"id": "saturn", "kind": "region-capture", "media": "saturn", "selection": [0.2, 0.3, 0.6, 0.4]},
     {"id": "edit", "kind": "edit", "media": "plaque", "redact": [0.36, 0.492, 0.37, 0.078], "tool": "step",
      "annotate": [
+       {"kind": "magnifier", "rect": [0.414, 0.309, 0.119, 0.094], "zoom": 2},
        {"kind": "rectangle", "rect": [0.385, 0.295, 0.3, 0.125], "color": "#FF5A36", "width": 10},
        {"kind": "highlight", "rect": [0.37, 0.425, 0.34, 0.035]},
        {"kind": "arrow", "from": [0.9, 0.16], "to": [0.7, 0.29], "color": "#FF5A36", "width": 12},
@@ -27,7 +28,7 @@
        {"kind": "step", "at": [0.33, 0.358], "number": 1, "size": 110, "color": "#FF5A36"},
        {"kind": "step", "at": [0.33, 0.447], "number": 2, "size": 110, "color": "#FF5A36"}
      ]},
-    {"id": "record", "kind": "record", "media": "sintel", "clip": {"start": 20, "seconds": 20},
+    {"id": "record", "kind": "record", "media": "sintel", "clip": {"start": 37.4, "seconds": 2.1, "slow": 5, "lead": 25},
      "area": [0.12, 0.14, 0.76, 0.72], "seconds": 6, "trim": [0.8, 5.2], "playheads": [1.2, 1.8, 2.4, 3.0, 3.6, 4.2, 4.8], "bar": "record-bar"},
     {"id": "upload", "kind": "file-upload", "media": "blue-marble", "filename": "blue-marble.jpg"},
     {"id": "album", "kind": "album", "images": ["blue-marble", "earthrise", "saturn"], "title": "Earth from far away",
@@ -68,11 +69,20 @@
     {"id": "tray", "kind": "tray"},
     {"id": "file-manager", "kind": "file-manager"},
     {"id": "about", "kind": "about"},
+    {"id": "color-picker", "kind": "screen-tool", "action": "pickcolor", "media": "aurora", "selection": [0.47, 0.38, 0.1, 0.1]},
+    {"id": "pixel-ruler", "kind": "screen-tool", "action": "ruler", "media": "earthrise", "selection": [0.393, 0.435, 0.315, 0.21]},
+    {"id": "pin", "kind": "screen-tool", "action": "pin", "media": "earthrise", "selection": [0.434, 0.423, 0.22, 0.19]},
     {"id": "sensitive", "kind": "sensitive", "filename": "staging-env.png"}
   ],
   "shots": [
     {"name": "history", "step": "history", "themes": ["dark", "light"],
      "desktop": {"anchor": "window", "pad": 48}},
+    {"name": "color-picker", "step": "color-picker", "themes": ["dark", "light"],
+     "desktop": {"anchor": "viewer", "pad": 48}},
+    {"name": "pixel-ruler", "step": "pixel-ruler", "themes": ["dark", "light"],
+     "desktop": {"anchor": "viewer", "pad": 48}},
+    {"name": "pin", "step": "pin", "themes": ["dark", "light"],
+     "desktop": {"anchor": "viewer", "pad": 48}},
     {"name": "capture", "step": "capture", "themes": ["dark", "light"],
      "desktop": {"anchor": "viewer", "pad": 48}},
     {"name": "edit", "step": "edit", "themes": ["dark", "light"],

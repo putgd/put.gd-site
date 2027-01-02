@@ -3,10 +3,10 @@
 put.gd supports GNOME 50 and 51, KDE Plasma, Cinnamon, Budgie and Hyprland. This page says what to set up on yours and what to expect.
 
 <picture class="shot">
-  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 270px" srcset="/_site/shots/tray-light.avif 270w, /_site/shots/tray-light@2x.avif 540w">
-  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 270px" srcset="/_site/shots/tray-dark.avif 270w, /_site/shots/tray-dark@2x.avif 540w">
-  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 270px" srcset="/_site/shots/tray-light.webp 270w, /_site/shots/tray-light@2x.webp 540w">
-  <img src="/_site/shots/tray-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 270px" srcset="/_site/shots/tray-dark.webp 270w, /_site/shots/tray-dark@2x.webp 540w" width="270" height="603" loading="lazy" alt="The put.gd tray menu on GNOME with capture, recording and upload actions.">
+  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 257px" srcset="/_site/shots/tray-light.avif 257w, /_site/shots/tray-light@2x.avif 514w">
+  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 257px" srcset="/_site/shots/tray-dark.avif 257w, /_site/shots/tray-dark@2x.avif 514w">
+  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 257px" srcset="/_site/shots/tray-light.webp 257w, /_site/shots/tray-light@2x.webp 514w">
+  <img src="/_site/shots/tray-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 257px" srcset="/_site/shots/tray-dark.webp 257w, /_site/shots/tray-dark@2x.webp 514w" width="257" height="590" loading="lazy" alt="The put.gd tray menu on GNOME with capture, recording and upload actions.">
 </picture>
 
 If your desktop has a tray, click the tray icon to open History, or right-click it for this menu. The pictures in this guide all come from GNOME.

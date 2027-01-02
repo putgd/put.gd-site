@@ -32,7 +32,7 @@ in the present tense, with plain words. Every page answers "how do I ..." and sh
 - **Truth.** Check labels, shortcuts and defaults against the desktop tag recorded in
   `public/_site/shots/shots.json`. Check any later changes against the desktop's
   `nightly` branch before documenting them.
-- **Stable and nightly.** These pictures and instructions describe 26.1216.8709.
+- **Stable and nightly.** These pictures and instructions describe 27.101.13331.
   Identify any features available only in nightly builds on their own pages.
 - **The app's internal design codename must never appear.** It is the word in the `SITE_CODENAME_GUARD`
   repository variable; the deploy refuses any file that names it, this folder included.
@@ -43,8 +43,8 @@ in the present tense, with plain words. Every page answers "how do I ..." and sh
 
 ## Pictures
 
-Every page starts with a picture when one fits. All pictures are real windows from the 26.1216.8709
-release draft, captured with `tools/shots/` in a Fedora 44 GNOME 50 Wayland guest and published under
+Every page starts with a picture when one fits. All pictures are real windows from the 27.101.13331
+release, captured with `tools/shots/` in a Fedora 44 GNOME 50.6 Wayland container and published under
 `/_site/shots/` in dark and light. Paste the block as is; change only the `alt` if a more specific
 description fits the page. They follow the reader's colour scheme. There are no pictures of KDE
 Plasma, Cinnamon, Budgie or Hyprland: the lab captures only on GNOME, and the guide says so where
@@ -69,10 +69,10 @@ needs no hand edit. `tools/test_userguide.py` fails while a block is out of date
 
 ```html
 <picture class="shot">
-  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 270px" srcset="/_site/shots/tray-light.avif 270w, /_site/shots/tray-light@2x.avif 540w">
-  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 270px" srcset="/_site/shots/tray-dark.avif 270w, /_site/shots/tray-dark@2x.avif 540w">
-  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 270px" srcset="/_site/shots/tray-light.webp 270w, /_site/shots/tray-light@2x.webp 540w">
-  <img src="/_site/shots/tray-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 270px" srcset="/_site/shots/tray-dark.webp 270w, /_site/shots/tray-dark@2x.webp 540w" width="270" height="603" loading="lazy" alt="The put.gd tray menu on GNOME with capture, recording and upload actions.">
+  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 257px" srcset="/_site/shots/tray-light.avif 257w, /_site/shots/tray-light@2x.avif 514w">
+  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 257px" srcset="/_site/shots/tray-dark.avif 257w, /_site/shots/tray-dark@2x.avif 514w">
+  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 257px" srcset="/_site/shots/tray-light.webp 257w, /_site/shots/tray-light@2x.webp 514w">
+  <img src="/_site/shots/tray-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 257px" srcset="/_site/shots/tray-dark.webp 257w, /_site/shots/tray-dark@2x.webp 514w" width="257" height="590" loading="lazy" alt="The put.gd tray menu on GNOME with capture, recording and upload actions.">
 </picture>
 ```
 
@@ -120,14 +120,47 @@ needs no hand edit. `tools/test_userguide.py` fails while a block is out of date
 </picture>
 ```
 
-**edit** — The Step number tool is active in the editor. Two numbered markers, a box, an arrow, a label, a highlight and a redaction mark the Apollo 11 plaque.
+**pin** — A pinned close-up of Earth floats above the History list.
+
+```html
+<picture class="shot">
+  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/pin-light.avif 1488w, /_site/shots/pin-light@2x.avif 2976w">
+  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/pin-dark.avif 1488w, /_site/shots/pin-dark@2x.avif 2976w">
+  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/pin-light.webp 1488w, /_site/shots/pin-light@2x.webp 2976w">
+  <img src="/_site/shots/pin-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/pin-dark.webp 1488w, /_site/shots/pin-dark@2x.webp 2976w" width="1488" height="928" loading="lazy" alt="A pinned close-up of Earth floats above the History list.">
+</picture>
+```
+
+**color-picker** — The color picker shows a magnified patch of the aurora, its hex color and the pointer position.
+
+```html
+<picture class="shot">
+  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/color-picker-light.avif 1024w, /_site/shots/color-picker-light@2x.avif 2048w">
+  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/color-picker-dark.avif 1024w, /_site/shots/color-picker-dark@2x.avif 2048w">
+  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/color-picker-light.webp 1024w, /_site/shots/color-picker-light@2x.webp 2048w">
+  <img src="/_site/shots/color-picker-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/color-picker-dark.webp 1024w, /_site/shots/color-picker-dark@2x.webp 2048w" width="1024" height="750" loading="lazy" alt="The color picker shows a magnified patch of the aurora, its hex color and the pointer position.">
+</picture>
+```
+
+**pixel-ruler** — The pixel ruler measures a rectangle around Earth and shows its width, height and diagonal.
+
+```html
+<picture class="shot">
+  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/pixel-ruler-light.avif 975w, /_site/shots/pixel-ruler-light@2x.avif 1950w">
+  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/pixel-ruler-dark.avif 975w, /_site/shots/pixel-ruler-dark@2x.avif 1950w">
+  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/pixel-ruler-light.webp 975w, /_site/shots/pixel-ruler-light@2x.webp 1950w">
+  <img src="/_site/shots/pixel-ruler-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/pixel-ruler-dark.webp 975w, /_site/shots/pixel-ruler-dark@2x.webp 1950w" width="975" height="1021" loading="lazy" alt="The pixel ruler measures a rectangle around Earth and shows its width, height and diagonal.">
+</picture>
+```
+
+**edit** — The Apollo 11 plaque in the editor with a magnifier over the western hemisphere, two numbered steps and a redaction.
 
 ```html
 <picture class="shot">
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/edit-light.avif 1609w, /_site/shots/edit-light@2x.avif 3218w">
   <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/edit-dark.avif 1609w, /_site/shots/edit-dark@2x.avif 3218w">
   <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/edit-light.webp 1609w, /_site/shots/edit-light@2x.webp 3218w">
-  <img src="/_site/shots/edit-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/edit-dark.webp 1609w, /_site/shots/edit-dark@2x.webp 3218w" width="1609" height="1020" loading="lazy" alt="The Step number tool is active in the editor. Two numbered markers, a box, an arrow, a label, a highlight and a redaction mark the Apollo 11 plaque.">
+  <img src="/_site/shots/edit-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/edit-dark.webp 1609w, /_site/shots/edit-dark@2x.webp 3218w" width="1609" height="1020" loading="lazy" alt="The Apollo 11 plaque in the editor with a magnifier over the western hemisphere, two numbered steps and a redaction.">
 </picture>
 ```
 
@@ -347,14 +380,14 @@ needs no hand edit. `tools/test_userguide.py` fails while a block is out of date
 </picture>
 ```
 
-**about** — About put.gd shows version 26.1216.8709, a collapsed Build details section and the website link.
+**about** — About put.gd shows version 27.101.13331, a collapsed Build details section and the website link.
 
 ```html
 <picture class="shot">
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 528px" srcset="/_site/shots/about-light.avif 528w, /_site/shots/about-light@2x.avif 1056w">
   <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 528px" srcset="/_site/shots/about-dark.avif 528w, /_site/shots/about-dark@2x.avif 1056w">
   <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 528px" srcset="/_site/shots/about-light.webp 528w, /_site/shots/about-light@2x.webp 1056w">
-  <img src="/_site/shots/about-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 528px" srcset="/_site/shots/about-dark.webp 528w, /_site/shots/about-dark@2x.webp 1056w" width="528" height="361" loading="lazy" alt="About put.gd shows version 26.1216.8709, a collapsed Build details section and the website link.">
+  <img src="/_site/shots/about-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 528px" srcset="/_site/shots/about-dark.webp 528w, /_site/shots/about-dark@2x.webp 1056w" width="528" height="361" loading="lazy" alt="About put.gd shows version 27.101.13331, a collapsed Build details section and the website link.">
 </picture>
 ```
 
@@ -362,10 +395,10 @@ needs no hand edit. `tools/test_userguide.py` fails while a block is out of date
 
 ```html
 <picture class="shot">
-  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/album-light.avif 808w, /_site/shots/album-light@2x.avif 1616w">
-  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/album-dark.avif 808w, /_site/shots/album-dark@2x.avif 1616w">
-  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/album-light.webp 808w, /_site/shots/album-light@2x.webp 1616w">
-  <img src="/_site/shots/album-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/album-dark.webp 808w, /_site/shots/album-dark@2x.webp 1616w" width="808" height="688" loading="lazy" alt="An unfinished album titled Earth from far away, with three captioned NASA photos and a Share album button.">
+  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/album-light.avif 761w, /_site/shots/album-light@2x.avif 1522w">
+  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/album-dark.avif 761w, /_site/shots/album-dark@2x.avif 1522w">
+  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/album-light.webp 761w, /_site/shots/album-light@2x.webp 1522w">
+  <img src="/_site/shots/album-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/album-dark.webp 761w, /_site/shots/album-dark@2x.webp 1522w" width="761" height="535" loading="lazy" alt="An unfinished album titled Earth from far away, with three captioned NASA photos and a Share album button.">
 </picture>
 ```
 

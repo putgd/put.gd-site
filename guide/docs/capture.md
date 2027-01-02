@@ -123,6 +123,13 @@ Go to **Settings → Save & share**, or open the **Output** submenu in the tray 
 
 ## Pin a picture
 
+<picture class="shot">
+  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/pin-light.avif 1488w, /_site/shots/pin-light@2x.avif 2976w">
+  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/pin-dark.avif 1488w, /_site/shots/pin-dark@2x.avif 2976w">
+  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/pin-light.webp 1488w, /_site/shots/pin-light@2x.webp 2976w">
+  <img src="/_site/shots/pin-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/pin-dark.webp 1488w, /_site/shots/pin-dark@2x.webp 2976w" width="1488" height="928" loading="lazy" alt="A pinned close-up of Earth floats above the History list.">
+</picture>
+
 1. Open the arrow beside **Copy text** or choose **Copy from region** in the tray.
 2. Choose **Pin to screen** and drag around what you want to keep in view.
 3. Drag the picture to move it. Scroll to zoom or hold ++ctrl++ and scroll to change how see-through it is.
@@ -135,7 +142,22 @@ Pins appear in later captures. Click a pin and press ++esc++ to close it, or cho
 
 Open the arrow beside **Copy text** or choose **Copy from region** in the tray. Both tools freeze the screen. Press ++esc++ to cancel.
 
-- **Pick screen color** shows the color under the pointer. Use the arrow keys to move one pixel at a time. Click to copy. Choose hex, RGB or HSL in **Settings → Capture → Region selection → Color picker format**.
-- **Pixel ruler** shows the width, height and diagonal as you drag. Let go and press ++enter++ to copy the width and height. Across screens with different scales, you get only logical pixels.
+<picture class="shot">
+  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/color-picker-light.avif 1024w, /_site/shots/color-picker-light@2x.avif 2048w">
+  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/color-picker-dark.avif 1024w, /_site/shots/color-picker-dark@2x.avif 2048w">
+  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/color-picker-light.webp 1024w, /_site/shots/color-picker-light@2x.webp 2048w">
+  <img src="/_site/shots/color-picker-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/color-picker-dark.webp 1024w, /_site/shots/color-picker-dark@2x.webp 2048w" width="1024" height="750" loading="lazy" alt="The color picker shows a magnified patch of the aurora, its hex color and the pointer position.">
+</picture>
+
+**Pick screen color** shows the color under the pointer. Use the arrow keys to move one pixel at a time. Click to copy. Choose hex, RGB or HSL in **Settings → Capture → Region selection → Color picker format**.
+
+<picture class="shot">
+  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/pixel-ruler-light.avif 975w, /_site/shots/pixel-ruler-light@2x.avif 1950w">
+  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/pixel-ruler-dark.avif 975w, /_site/shots/pixel-ruler-dark@2x.avif 1950w">
+  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/pixel-ruler-light.webp 975w, /_site/shots/pixel-ruler-light@2x.webp 1950w">
+  <img src="/_site/shots/pixel-ruler-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/pixel-ruler-dark.webp 975w, /_site/shots/pixel-ruler-dark@2x.webp 1950w" width="975" height="1021" loading="lazy" alt="The pixel ruler measures a rectangle around Earth and shows its width, height and diagonal.">
+</picture>
+
+**Pixel ruler** shows the width, height and diagonal as you drag. Let go and press ++enter++ to copy the width and height. Across screens with different scales, you get only logical pixels.
 
 On GNOME Wayland, log out and back in after updating to use these tools and pins.

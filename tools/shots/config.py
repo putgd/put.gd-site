@@ -1,6 +1,4 @@
-"""Load and validate shots.json, media.json and hosts.json (pure; no I/O beyond reading them).
-
-A host's address, account and SSH key are not in hosts.json: host_login() takes them from the environment."""
+"""Validate the capture story, media and desktop settings."""
 import json
 import re
 from pathlib import Path
@@ -11,6 +9,7 @@ SHA256 = re.compile(r'[0-9a-f]{64}\Z')
 COLOR = re.compile(r'#[0-9A-Fa-f]{6}\Z')
 STEP_KINDS = {
     # kind: (required params, anchors the step records for its shot, whether it can hold a shot)
+    'screen-tool': ({'media', 'selection', 'action'}, {'viewer'}),
     'region-capture': ({'media', 'selection'}, {'viewer', 'selection'}),
     'edit': ({'media', 'redact'}, {'window'}),
     'record': ({'media', 'clip', 'area', 'seconds', 'trim', 'playheads'}, {'window'}),
@@ -26,7 +25,7 @@ STEP_KINDS = {
     'tray': (set(), {'menu'}),
     # The desktop's file manager on the demo upload folder, with a file's right-click menu open.
     'file-manager': (set(), {'window', 'menu', 'frame'}),
-    # The whole physical screen (top bar, wallpaper, the History window) on an empty workspace.
+    # The whole screen (top bar, wallpaper, the History window) on an empty workspace.
     'desktop': ({'window'}, {'screen', 'window'}),
     # The About window on the backdrop.
     'about': (set(), {'window'}),
@@ -46,7 +45,7 @@ ENCRYPT_MODES = ('off', 'on')
 PROVIDERS = ('proton-drive', 'backblaze-b2', 'custom-http', 'cloudflare-r2', 'nextcloud', 'sftp', 'imgur', 'catbox',
              'litterbox', 'uguu', 'gcs', 'google-drive', 'dropbox')
 ANNOTATION_FIELDS = {'arrow': {'from', 'to'}, 'line': {'from', 'to'}, 'rectangle': {'rect'}, 'ellipse': {'rect'},
-                     'highlight': {'rect'}, 'blur': {'rect'}, 'text': {'at', 'text'}, 'step': {'at'}, 'pen': {'points'}}
+                     'magnifier': {'rect'}, 'highlight': {'rect'}, 'blur': {'rect'}, 'text': {'at', 'text'}, 'step': {'at'}, 'pen': {'points'}}
 
 
 class ConfigError(ValueError):
@@ -138,7 +137,7 @@ def validate_shots(cfg, media_ids=None):
             errors.append(f'themes.{name}.desktopScheme must be a GNOME color-scheme value')
     encode = cfg.get('encode', {})
     if encode.get('scales') != {'2x': 1.0, '1x': 0.5}:
-        errors.append('encode.scales must be {"2x": 1.0, "1x": 0.5} (the host renders at scale 1)')
+        errors.append('encode.scales must be {"2x": 1.0, "1x": 0.5} (the host renders at scale 2)')
     if not isinstance(encode.get('avif', {}).get('crf'), int) or not 0 <= encode['avif']['crf'] <= 63:
         errors.append('encode.avif.crf must be an integer 0-63')
     if not isinstance(encode.get('webp', {}).get('quality'), int) or not 1 <= encode['webp']['quality'] <= 100:
@@ -173,6 +172,8 @@ def validate_shots(cfg, media_ids=None):
                 _fraction_box(step[key], f'{where}.{key}', errors)
         if 'window' in step and _pair(step['window'], f'{where}.window', errors) and min(step['window']) < 400:
             errors.append(f'{where}: window size is too small')
+        if kind == 'screen-tool' and step['action'] not in ('pickcolor', 'ruler', 'pin'):
+            errors.append(f'{where}: unknown screen tool')
         if kind == 'record':
             if not (isinstance(step['seconds'], (int, float)) and 2 <= step['seconds'] <= 30):
                 errors.append(f'{where}: seconds must be 2-30')
@@ -184,8 +185,10 @@ def validate_shots(cfg, media_ids=None):
                 errors.append(f'{where}: playheads must be times inside the trim')
             clip = step['clip']
             if not (isinstance(clip, dict) and isinstance(clip.get('start'), (int, float)) and isinstance(clip.get('seconds'), (int, float))
-                    and clip['seconds'] >= step['seconds'] + 4):
-                errors.append(f'{where}: clip needs start and seconds (at least the recording plus 4 s)')
+                    and isinstance(clip.get('slow'), (int, float)) and clip['slow'] > 0
+                    and isinstance(clip.get('lead'), (int, float)) and clip['lead'] >= 0
+                    and clip['seconds'] * clip['slow'] >= step['seconds'] + 4):
+                errors.append(f'{where}: clip needs start, seconds, slow and lead with at least 4 s spare')
         if kind == 'edit':
             for i, shape in enumerate(step.get('annotate', [])):
                 kind_name = shape.get('kind')
@@ -276,7 +279,7 @@ def validate_shots(cfg, media_ids=None):
     pace = cfg.get('pace', {})
     for key in ('step', 'hold'):
         if not (isinstance(pace.get(key), (int, float)) and 1.0 <= pace[key] <= 10):
-            errors.append(f'pace.{key} must be 1-10 seconds (the run is watched live on the wall)')
+            errors.append(f'pace.{key} must be 1-10 seconds')
     for key in cfg.get('budgets', {}):
         if not re.fullmatch(r'[a-z0-9-]+(@2x)?\.(avif|webp)', key):
             errors.append(f'budgets: {key!r} is not an output file name')
@@ -311,27 +314,13 @@ def validate_media(media):
 def validate_hosts(hosts):
     errors = []
     for name, host in hosts.items():
-        required = {'vncPort', 'lockName', 'desktop', 'package', 'viewer', 'player', 'knownHosts',
-                    'physical', 'wallpaper'}
+        required = {"desktop", "viewer", "player", "files", "wallpaper"}
         missing = required - set(host)
         if missing:
             errors.append(f'{name}: missing {sorted(missing)}')
-        if host.get('physical') is not True:
-            errors.append(f'{name}: only physical lab desktops reached over their loopback VNC may capture')
-        if not isinstance(host.get('vncPort'), int) or not 1024 <= host['vncPort'] <= 65535:
-            errors.append(f'{name}: vncPort must be the workstation loopback port of its VNC tunnel')
         if host.get('desktop') != 'gnome':
             errors.append(f'{name}: only GNOME hosts are implemented (the story uses the put.gd Shell extension)')
     return errors
-
-
-def host_login(environment):
-    """The capture host's address, user and identity; says which variables are missing."""
-    names = {'address': 'SHOTS_HOST_ADDRESS', 'user': 'SHOTS_HOST_USER', 'identity': 'SHOTS_SSH_KEY'}
-    missing = [name for name in names.values() if not environment.get(name)]
-    if missing:
-        raise ConfigError('set ' + ', '.join(missing) + ' for the capture host first (tools/shots/README.md)')
-    return {key: environment[name] for key, name in names.items()}
 
 
 def load_all(shots_path=HERE / 'shots.json', media_path=HERE / 'media.json', hosts_path=HERE / 'hosts.json'):
